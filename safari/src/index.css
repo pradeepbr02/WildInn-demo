@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "../../frontend/src/shared/safari-type.css";
+@import "../../frontend/src/shared/loading.css";
+@import "../../frontend/src/shared/light-palette.css";
+
+@theme {
+  --font-sans: var(--safari-sans);
+  --font-serif: var(--safari-serif);
+  --font-mono: var(--safari-mono);
+  
+  --color-sand: #f5f5f5;
+  --color-charcoal: #1A1A1A;
+  --color-terracotta: #C1673A;
+  --color-gold: #C9A15A;
+  --color-warm-gray: #7A7268;
+}
+
+/* Global transitions and scroll behavior */
+html {
+  --safari-page: #0a0a0a;
+  --safari-surface: #121212;
+  --safari-raised: #141414;
+  --safari-positive: #e5e5e5;
+  scroll-behavior: smooth;
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #0a0a0a;
+  overflow-x: hidden;
+}
+
+#safari-startup {
+  min-height: 100svh;
+  background: #0a0a0a;
+}
+
+:is(#logo-link, #footer-logo, #safari-startup) img {
+  filter: grayscale(1);
+}
+
+.safari-initial-content {
+  padding: 3rem max(1.25rem, calc((100% - 48rem) / 2));
+  background: #0a0a0a;
+  color: #faf7f2;
+}
+
+.safari-initial-content h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.safari-initial-content h2,
+.safari-initial-content p,
+.safari-initial-content nav {
+  margin-block: 0.75rem;
+}
+
+.safari-initial-content a {
+  text-decoration: underline;
+}
+
+.safari-initial-content + #safari-startup {
+  min-height: 6rem;
+}
+
+@media (scripting: none) {
+  #safari-startup {
+    display: none;
+  }
+}
+
+/* Custom styles for layout snap etc */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safari-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--color-white) 27%, transparent);
+  border-radius: 50%;
+  color: var(--color-white);
+  background-color: color-mix(in srgb, var(--color-black) 35%, transparent);
+  cursor: pointer;
+}
+.safari-theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+html[data-safari-theme='light'] {
+  --safari-page: var(--light-paper);
+  --safari-surface: var(--light-surface);
+  --safari-raised: var(--light-raised);
+  --safari-positive: #423428;
+  color-scheme: light;
+  color: var(--light-ink);
+  background: var(--light-paper);
+}
+html[data-safari-theme='light'] :is(body, #safari-startup, .safari-initial-content) {
+  color: var(--light-ink);
+  background: var(--light-paper);
+}
+html[data-safari-theme='light'] #app-root-shell {
+  --color-white: var(--light-ink);
+  --color-black: var(--light-paper);
+  --color-terracotta: var(--light-accent);
+  background: var(--light-gradient);
+}
+html[data-safari-theme='light'] #app-root-shell > main > .bg-black {
+  background-image: linear-gradient(137deg, #fffdf9, #f7efe4 540px, #fffdf9 920px);
+}
+html[data-safari-theme='light'] #main-navbar {
+  background: var(--light-gradient);
+  border-color: var(--light-line);
+}
+html[data-safari-theme='light'] #app-root-shell .safari-photo {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-terracotta: #e4b49a;
+  color: #fff;
+}
+.safari-hero-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, #000b 0%, transparent 59%);
+}
+html[data-safari-theme='light'] #global-footer { background: var(--light-raised); }
+html[data-safari-theme='light'] #mobile-tab-bar ul { border-color: var(--light-line); }
+
+@media (max-width: 390px) {
+  #main-navbar .safari-theme-toggle { width: 33px; height: 33px; }
+  #logo-link span span:last-child { display: none; }
+}

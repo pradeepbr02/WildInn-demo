@@ -1,3 +1,4 @@
+import { createServer, type RequestListener } from 'node:http';
 import mongoose from 'mongoose';
 import type { RequestHandler } from 'express';
 import { createApp } from './app.js';
@@ -40,8 +41,24 @@ async function main() {
     safariApi: safari?.createApiApp(),
     gemini: { apiKey: config.GEMINI_API_KEY, model: config.GEMINI_MODEL },
   });
+  const serveSafariWeb = safari && process.argv.includes('--serve-safari-web');
+  const safariWeb = serveSafariWeb ? (await import(
+    new URL('../../safari/server/web.js', import.meta.url).href
+  )) as {
+    createSafariWeb(options: { dev: false }): Promise<{ handle: RequestListener }>;
+    isSafariPageRequest(pathname: string): boolean;
+  } : undefined;
+  const safariPage = await safariWeb?.createSafariWeb({ dev: false });
   const onListen = () => console.log(`API listening on port ${config.PORT}`);
-  const server = config.HOST ? app.listen(config.PORT, config.HOST, onListen) : app.listen(config.PORT, onListen);
+  const server = createServer((request, response) => {
+    const pathname = request.url?.split('?', 1)[0] ?? '/';
+    if (safariPage && safariWeb?.isSafariPageRequest(pathname)) {
+      safariPage.handle(request, response);
+      return;
+    }
+    app(request, response);
+  });
+  server.listen({ port: config.PORT, host: config.HOST }, onListen);
   const shutdownSignal = new AbortController();
   const expiry = demoCheckoutEnabled ? runReservationExpiry(shutdownSignal.signal) : undefined;
   if (demoCheckoutEnabled) console.log('Demo checkout and reservation expiry enabled.');

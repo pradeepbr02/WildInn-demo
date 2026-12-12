@@ -3,9 +3,8 @@ services:
     name: wild-inn-store-api
     runtime: node
     plan: free
-    rootDir: backend
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
+    buildCommand: npm --prefix backend ci --include=dev && npm --prefix safari ci --include=dev --ignore-scripts && npm --prefix backend run build && npm --prefix safari run build
+    startCommand: npm --prefix backend start -- --serve-safari-web
     healthCheckPath: /health/ready
     envVars:
       - key: NODE_ENV
@@ -13,7 +12,7 @@ services:
       - key: NODE_VERSION
         value: '24'
       - key: STORE_ONLY
-        value: 'true'
+        value: 'false'
       - key: DEMO_CHECKOUT_ENABLED
         value: 'false'
       - key: MONGODB_URI

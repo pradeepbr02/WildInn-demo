@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/safari/api/:path*',
+    '/safari/:path*',
     '/api/packages',
     '/api/reels',
     '/api/checkout/:path*',

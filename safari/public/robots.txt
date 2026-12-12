@@ -1,0 +1,18 @@
+# Host
+Host: https://wildinn.in
+
+# Crawl rules for all search engines
+User-agent: *
+Allow: /
+
+# Disallow administrative, query-sensitive or debugging directories
+Disallow: /admin
+Disallow: /private/
+Disallow: /debug/
+Disallow: /api/
+Disallow: /safari/admin
+Disallow: /safari/api/
+Disallow: /tests/
+
+# Sitemap path
+Sitemap: https://wildinn.in/safari/sitemap.xml
