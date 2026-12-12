@@ -1,0 +1,106 @@
+.ri-footer {
+  background: var(--footer-background, var(--ri-paper));
+  color: var(--footer-ink, var(--ri-ink));
+  padding: 75px 48px 25px;
+}
+.ri-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1fr;
+  gap: 100px;
+  max-width: 1700px;
+  margin: auto;
+}
+.ri-footer .ri-footer-grid h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+.ri-footer .ri-footer-grid h3 {
+  font-size: 16px;
+  margin: 0 0 25px;
+  font-weight: 600;
+}
+.ri-footer p {
+  font-size: 15px;
+  color: var(--footer-muted, var(--ri-muted));
+  max-width: 390px;
+  margin-bottom: 20px;
+  line-height: 1.65;
+}
+.ri-footer-quick-links {
+  margin-bottom: 28px;
+}
+.ri-footer-grid > div > a,
+.ri-footer-quick-links > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-size: 15px;
+  margin-bottom: 15px;
+  color: var(--footer-muted, var(--ri-muted));
+}
+.ri-footer-grid > div > a:hover,
+.ri-footer-quick-links > a:hover {
+  text-decoration: underline;
+}
+.ri-footer-grid .ri-footer-invite {
+  border: 1px solid var(--footer-border, #c3c3c3);
+  border-radius: 5px;
+  padding: 18px 22px;
+  max-width: 370px;
+  width: 100%;
+  justify-content: space-between;
+  color: var(--footer-ink, var(--ri-ink));
+  margin-top: 30px;
+}
+.ri-footer small {
+  color: var(--footer-muted, var(--ri-muted));
+  font-size: 12px;
+}
+.ri-footer-bottom {
+  max-width: 1700px;
+  margin: 60px auto 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--footer-muted, var(--ri-muted));
+  font-size: 12px;
+  gap: 30px;
+}
+
+@media (max-width: 1100px) {
+  .ri-footer-grid {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ri-footer {
+    padding: 45px 20px 25px;
+  }
+  .ri-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .ri-footer .ri-footer-grid h2 {
+    font-size: 25px;
+  }
+  .ri-footer .ri-footer-grid h3 {
+    margin-bottom: 20px;
+  }
+  .ri-footer p,
+  .ri-footer-grid > div > a,
+  .ri-footer-quick-links > a {
+    font-size: 14px;
+  }
+  .ri-footer-bottom {
+    margin-top: 40px;
+    gap: 18px;
+    flex-direction: column;
+    font-size: 11px;
+  }
+  .ri-footer-grid .ri-footer-invite {
+    margin-top: 22px;
+  }
+}

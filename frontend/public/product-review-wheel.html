@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild Inn Product Review Wheel</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url('/fonts/Inter-normal.woff2') format('woff2');
+      font-weight: 300 700;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #f5f5f5;
+      background: #101010;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-height: 280px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 22% 16%, #ad6c5344, transparent 52%),
+        radial-gradient(ellipse at 80% 48%, #77777735, transparent 62%),
+        linear-gradient(137deg, #181818, #292929 54%, #141414);
+    }
+    .stage {
+      position: relative;
+      isolation: isolate;
+      container-type: size;
+      overflow: hidden;
+      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+      cursor: grab;
+    }
+    .stage[data-dragging] { cursor: grabbing; }
+    .stage::before, .stage::after {
+      content: '';
+      position: absolute;
+      inset: 26% 4%;
+      border-radius: 50%;
+      border: 1px solid #b3b3b342;
+      pointer-events: none;
+    }
+    .stage::after { inset: 29% 7%; border-style: dashed; opacity: .6; }
+    .card {
+      --light: #f1efee;
+      --shade: #bfa59a;
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      display: grid;
+      align-content: center;
+      gap: clamp(4px, 1.7cqw, 10px);
+      width: clamp(146px, min(53cqw, 50cqh), 282px);
+      min-height: clamp(124px, 31cqh, 174px);
+      padding: clamp(11px, 3.2cqw, 22px);
+      border-radius: clamp(8px, 2cqw, 14px);
+      border: 1px solid #c4c4c4;
+      color: #202020;
+      background: linear-gradient(141deg, var(--light), var(--shade));
+      box-shadow: 0 11px 27px #000a;
+      pointer-events: none;
+    }
+    .card:nth-child(7n + 2) { --light: #f0f0f0; --shade: #bbb; }
+    .card:nth-child(7n + 3) { --light: #f3dbd0; --shade: #cd9b88; }
+    .card:nth-child(7n + 4) { --light: #e5e9ef; --shade: #a4b1c2; }
+    .card:nth-child(7n + 5) { --light: #e8e4ed; --shade: #a9a0b4; }
+    .card:nth-child(7n + 6) { --light: #f1e2e4; --shade: #c1a4ac; }
+    .card:nth-child(7n + 7) { --light: #eaeaea; --shade: #a7a7a7; }
+    .card-header {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(7px, 2cqw, 12px);
+    }
+    .product-thumb {
+      display: block;
+      width: clamp(34px, 10cqw, 54px);
+      aspect-ratio: 1;
+      padding: 3px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fffD;
+    }
+    .card h2, .card p { margin: 0; }
+    .card h2 { font-size: clamp(.83rem, 3.65cqw, 1.1rem); line-height: 1.15; }
+    .sample { color: #4b4140; font-size: .58rem; letter-spacing: .09em; text-transform: uppercase; }
+    .stars { color: #703c2b; letter-spacing: .12em; font-size: .8rem; }
+    .quote { font-size: clamp(.76rem, 3.25cqw, .93rem); line-height: 1.38; }
+    @media (max-width: 520px) {
+      .stage { --focus-boost: 0.16; }
+      .card { top: 55%; }
+    }
+    .wheel-hint {
+      z-index: 1;
+      padding: 8px clamp(10px, 4vw, 34px) clamp(10px, 3vw, 22px);
+      text-align: center;
+      background: linear-gradient(0deg, #101010, #10101000);
+    }
+    .instructions { color: #ddd; font-size: clamp(.68rem, 2.4vw, .8rem); }
+    :root[data-theme='light'] { color-scheme: light; color: #251e18; background: #f8f4ee; }
+    :root[data-theme='light'] body { background: linear-gradient(115deg, #fbf7f0, #e4d3c0); }
+    :root[data-theme='light'] .stage::before,
+    :root[data-theme='light'] .stage::after { border-color: #7f685b44; }
+    :root[data-theme='light'] .card { border-color: #beac9d; box-shadow: 0 10px 22px #543a293f; }
+    :root[data-theme='light'] .wheel-hint { background: linear-gradient(0deg, #f5ede3, transparent); }
+    :root[data-theme='light'] .instructions { color: #554439; }
+    :focus-visible { outline: 2px solid #e5a891; outline-offset: -3px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage" role="group" aria-label="Product review wheel" aria-describedby="instructions keyboard-help" tabindex="0"></div>
+  <div class="wheel-hint">
+    <small class="instructions" id="instructions">Drag to spin</small>
+    <span id="keyboard-help" class="sr-only">Use the arrow keys to read each review or Space to pause or resume the spin.</span>
+    <span id="announcement" class="sr-only" aria-live="polite"></span>
+  </div>
+  <script type="application/json" id="reviews">
+[
+  [
+    "tiger-trails-tee",
+    "Tiger Trails Tee",
+    5,
+    "The mustard colour makes the tiger print stand out. I’d wear it with dark jeans."
+  ],
+  [
+    "glide-full-sleeve",
+    "Glide Full Sleeve",
+    5,
+    "I like the contrast between the olive body and the patterned sleeves."
+  ],
+  [
+    "each-one-counts-polo",
+    "Each One Counts Polo",
+    4,
+    "The tiger details are subtle enough for an everyday polo."
+  ],
+  [
+    "wild-at-heart-cap",
+    "Wild at Heart Cap",
+    5,
+    "The little pine emblem is my favourite detail."
+  ],
+  [
+    "forest-trail-keychain",
+    "Forest Trail Keychain",
+    4,
+    "A simple woodland design I’d clip onto my daypack."
+  ],
+  [
+    "tiger-country-magnet",
+    "Tiger Country Magnet",
+    5,
+    "I’d put this on the fridge next to my safari photos."
+  ],
+  [
+    "evergreen-trail-bottle",
+    "Evergreen Trail Bottle",
+    4,
+    "I like the forest-green finish and the small gold tree."
+  ]
+]
+  </script>
+  <script>
+    const stage = document.getElementById('stage');
+    const announcement = document.getElementById('announcement');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverInput = matchMedia('(any-hover: hover)');
+    const instructions = document.getElementById('instructions');
+    const reviews = JSON.parse(document.getElementById('reviews').textContent);
+    const TAU = 2 * Math.PI;
+    const IDLE = 0.0025;
+    const stepAngle = TAU / reviews.length;
+
+    const cards = reviews.map(([slug, product, rating, quote], index) => {
+      const card = document.createElement('article');
+      const header = document.createElement('div');
+      const details = document.createElement('div');
+      const thumbnail = document.createElement('img');
+      const title = document.createElement('h2');
+      const label = document.createElement('p');
+      const stars = document.createElement('span');
+      const text = document.createElement('p');
+      card.className = 'card';
+      card.setAttribute('aria-hidden', 'true');
+      header.className = 'card-header';
+      thumbnail.className = 'product-thumb';
+      thumbnail.src = '/review-products/' + slug + '.webp';
+      thumbnail.alt = '';
+      thumbnail.decoding = 'async';
+      label.className = 'sample';
+      label.textContent = 'Sample review';
+      title.textContent = product;
+      stars.className = 'stars';
+      stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+      text.className = 'quote';
+      text.textContent = '“' + quote + '”';
+      details.append(label, title);
+      header.append(thumbnail, details);
+      card.append(header, stars, text);
+      stage.append(card);
+      return { card, summary: 'Sample review. ' + product + '. ' + rating + ' out of 5 stars. ' + quote, offset: index * stepAngle, z: 0 };
+    });
+
+    let rotation = 0;
+    let velocity = 0;
+    let radius = 1;
+    let pointer = null;
+    let lastX = 0;
+    let startX = 0;
+    let startRotation = 0;
+    let frame = 0;
+    let visible = true;
+    let playing = !motion.matches;
+    let settling = null;
+    let announce = true;
+
+    function render() {
+      for (const item of cards) {
+        const angle = rotation + item.offset;
+        const sine = Math.sin(angle);
+        const cosine = Math.cos(angle);
+        const x = sine * radius;
+        const z = cosine * radius;
+        const y = -z * 0.42;
+        const depth = (z / radius + 1) / 2;
+        item.z = z;
+        const scale = `calc(${0.55 + depth * 0.55} + var(--focus-boost, 0) * ${depth ** 6})`;
+        item.card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) rotate(${sine * 14}deg) scale(${scale})`;
+        item.card.style.opacity = 0.38 + depth * 0.62;
+        item.card.style.filter = `brightness(${0.58 + depth * 0.42})`;
+      }
+      const sorted = [...cards].sort((a, b) => a.z - b.z);
+      sorted.forEach(({ card }, depthIndex) => { card.style.zIndex = depthIndex; });
+      if (announce) {
+        announcement.textContent = sorted[sorted.length - 1].summary;
+        announce = false;
+      }
+    }
+
+    function spins() {
+      return playing && pointer === null;
+    }
+
+    function tick(now) {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      if (settling) {
+        settling.start ??= now;
+        const progress = Math.min(1, (now - settling.start) / 320);
+        const eased = 1 - (1 - progress) ** 3;
+        rotation = settling.from + (settling.to - settling.from) * eased;
+        if (progress === 1) {
+          settling = null;
+          announce = true;
+        }
+      } else if (spins()) {
+        rotation += velocity;
+        velocity += (IDLE - velocity) * 0.02;
+      }
+      render();
+      if (settling || spins()) schedule();
+    }
+
+    function schedule() {
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+
+    function measure() {
+      radius = Math.max(1, 0.50 * Math.min(stage.clientWidth, stage.clientHeight));
+      schedule();
+    }
+
+    function updatePlayback(shouldPlay) {
+      playing = shouldPlay;
+      velocity = shouldPlay ? IDLE : 0;
+      schedule();
+    }
+
+    function settleOn(slot) {
+      const destination = slot * stepAngle;
+      velocity = 0;
+      if (motion.matches || Math.abs(destination - rotation) < 0.001) {
+        rotation = destination;
+        settling = null;
+        announce = true;
+      } else {
+        settling = { from: rotation, to: destination, start: null };
+      }
+      schedule();
+    }
+
+    function step(direction) {
+      updatePlayback(false);
+      const centered = Math.round((settling?.to ?? rotation) / stepAngle);
+      settleOn(centered - direction);
+    }
+
+    stage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      pointer = event.pointerId;
+      startX = lastX = event.clientX;
+      startRotation = rotation;
+      velocity = 0;
+      settling = null;
+      stage.setPointerCapture(pointer);
+      stage.setAttribute('data-dragging', '');
+    });
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerId !== pointer) return;
+      const dx = event.clientX - lastX;
+      lastX = event.clientX;
+      velocity = dx * 0.0045;
+      rotation += velocity;
+      schedule();
+    });
+
+    function release(event) {
+      if (event.pointerId !== pointer) return;
+      pointer = null;
+      stage.removeAttribute('data-dragging');
+      const touch = event.pointerType === 'touch';
+      if (!playing || event.type !== 'pointerup') {
+        let slot = Math.round(rotation / stepAngle);
+        const startSlot = Math.round(startRotation / stepAngle);
+        const distance = lastX - startX;
+        if (touch && event.type === 'pointerup' && Math.abs(distance) >= 24 && slot === startSlot) {
+          slot += Math.sign(distance);
+        }
+        settleOn(slot);
+        return;
+      }
+      announce = true;
+      schedule();
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('lostpointercapture', release);
+    stage.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) updatePlayback(!playing);
+        return;
+      }
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    function updateInstructions() {
+      instructions.textContent = hoverInput.matches ? 'Drag to spin' : 'Swipe to spin';
+    }
+
+    function syncMotionPreference() {
+      updatePlayback(!motion.matches);
+      if (motion.matches) settleOn(Math.round((settling?.to ?? rotation) / stepAngle));
+    }
+    motion.addEventListener('change', syncMotionPreference);
+    hoverInput.addEventListener('change', updateInstructions);
+    document.addEventListener('visibilitychange', schedule);
+    new ResizeObserver(measure).observe(stage);
+    // The storefront observes its iframe. A sandboxed frame's own intersection
+    // observer can report it out of view even while mobile touch events reach it.
+    window.addEventListener('message', event => {
+      if (event.source !== window.parent) return;
+      if (event.data?.type === 'wildinn-wheel-theme') {
+        document.documentElement.dataset.theme = event.data.theme === 'light' ? 'light' : 'dark';
+        return;
+      }
+      if (event.data?.type !== 'wildinn-wheel-visibility') return;
+      if (typeof event.data.visible !== 'boolean') return;
+      visible = event.data.visible;
+      schedule();
+    });
+    measure();
+    updateInstructions();
+    syncMotionPreference();
+  </script>
+</body>
+</html>

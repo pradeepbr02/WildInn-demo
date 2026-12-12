@@ -1,0 +1,44 @@
+Wild Inn — The Forest Edit
+
+Replace the shirt-card carousel in The Forest Edit on /store with a shoppable model lineup inside the existing Wild Inn storefront. Use Wild Inn branding, Barlow typography, sand-beige surfaces, and evergreen gradients.
+
+Feature the Each One Counts Polo, Tiger Trails Tee, and Glide Full Sleeve. Use the live catalog for names, product photos, sizes, stock, and INR pricing. The trousers and boots are styling props. The shirt is the item for sale.
+
+Make one full-body transparent model image per look using the corresponding Wild Inn shirt photo as the reference. Keep the heads and shoes in the frame and align the figures on a shared floor. Optimize the cutouts as transparent WebP files.
+
+Arrange the figures on a circular path. Use position, scale, lift, stacking, and opacity to show depth. Keep the front figure full-size, render the side figures farther upstage, and use soft contact shadows. Allow horizontal swiping, mouse drag, arrow buttons, keyboard arrows, and direct look selection. Advance automatically when visible and idle, pause on hover or keyboard focus, and hand control to the visitor after interaction.
+
+Select a side model to bring it forward. Select the front model to open “In this look” with a larger model preview and the shirt’s existing size, stock, and add-to-cart controls. Present the panel as a bottom sheet on phones. Keep vertical scrolling native and support keyboard dismissal and reduced motion.
+
+Use still images for the rotating lineup. In the look panel, sequence matching full-body poses from front through side to back, then hold the back view. Offer direct Front, Side, and Back controls even in reduced-motion mode. Load the poses when the customer opens the look. Label the model images as AI styling previews and retain the catalog photos as the reference for print and color.
+
+Verify the full turn, phone swipes, sheet dismissal, size selection, and add-to-cart flow at desktop and phone widths.
+
+Built-in ImageGen asset prompts
+
+Generated WebP files relative to the frontend directory
+
+- public/lookbook/each-one-counts.webp
+- public/lookbook/tiger-trails.webp
+- public/lookbook/glide.webp
+
+tiger-trails-tee.jpg
+Full-body editorial outdoor apparel model cutout for the Wild Inn Forest Edit lookbook. Show a South Asian woman in her late twenties with dark hair tied back, charcoal hiking trousers and muted tan trail boots standing upright facing camera, relaxed arms at their sides so the shirt front is clear. Dress the model in the exact shirt in the supplied garment reference, reproducing its color, print placement, collar, sleeve length, and texture. Soft studio daylight from upper left, natural proportions and a calm confident expression. Vertical 9:16 composition, centered, the complete figure from head to boot soles fills 90% of height. Genuine transparent alpha behind the person. No scenery, platform, cast shadow, props, captions, or added logos.
+
+forest-polo.jpg
+Full-body editorial outdoor apparel model cutout for the Wild Inn Forest Edit lookbook. Show a South Asian man in his late twenties with short black hair, sand canvas field trousers and brown trail boots standing upright facing camera, relaxed arms at their sides so the shirt front is clear. Dress the model in the exact shirt in the supplied garment reference, reproducing its color, print placement, collar, sleeve length, and texture. Soft studio daylight from upper left, natural proportions and a calm confident expression. Vertical 9:16 composition, centered, the complete figure from head to boot soles fills 90% of height. Genuine transparent alpha behind the person. No scenery, platform, cast shadow, props, captions, or added logos.
+
+glide-full-sleeve.jpg
+Full-body editorial outdoor apparel model cutout for the Wild Inn Forest Edit lookbook. Show a Black man in his late twenties with closely cropped hair, stone cargo trousers and dark brown trail boots standing upright facing camera, relaxed arms at their sides so the shirt front is clear. Dress the model in the exact shirt in the supplied garment reference, reproducing its color, print placement, collar, sleeve length, and texture. Soft studio daylight from upper left, natural proportions and a calm confident expression. Vertical 9:16 composition, centered, the complete figure from head to boot soles fills 90% of height. Genuine transparent alpha behind the person. No scenery, platform, cast shadow, props, captions, or added logos.
+Focused model-turn artwork
+
+The built-in ImageGen tool made six additional poses per model. These were cropped and aligned at the feet into one transparent 3-by-2 WebP per look under frontend/public/lookbook (each-one-counts-turn.webp, tiger-trails-turn.webp, and glide-turn.webp). The polo rear pose uses the supplied back photo. The tee and long-sleeve rear poses are illustrative.
+
+each-one-counts
+Make a photographic model rotation contact sheet using the existing full body model image as an exact identity, clothing, lighting and framing reference. Match the rear polo exactly to image 2, including two pale paw prints with EACH ONE COUNTS below. Preserve the sleeve and asymmetric camouflage. Do not add a chest badge to the back. Six full-body figures in a precise equal 3-column by 2-row grid, centered in their individual cells, same scale and standing posture, every figure completely separate with a small clear margin on all sides. Wide landscape overall, maximum resolution. Each figure turns the SAME direction toward frame right as the sequence advances. TOP ROW left to right: rotates 30 degrees toward frame right, then 60 degrees toward frame right, then exact right-facing 90 degree side profile. BOTTOM ROW left to right: 120 degrees rear three-quarter with chest no longer visible, then 150 degrees nearly back with face hidden, then straight 180 degree rear view fully facing away. Heads, torsos, hips and boots rotate together, arms hanging naturally, identical posture, fit, materials and seams. Each cell is transparent behind the head-to-toe person. Use real alpha transparency throughout. No captions, borders, ground, shadows, tools or props.
+
+tiger-trails
+Make a photographic model rotation contact sheet using the existing full body model image as an exact identity, clothing, lighting and framing reference. Maintain the mustard color, charcoal trousers and tan boots. Make the rear plain mustard with no invented lettering or extra graphics. Six full-body figures in a precise equal 3-column by 2-row grid, centered in their individual cells, same scale and standing posture, every figure completely separate with a small clear margin on all sides. Wide landscape overall, maximum resolution. Each figure turns the SAME direction toward frame right as the sequence advances. TOP ROW left to right: rotates 30 degrees toward frame right, then 60 degrees toward frame right, then exact right-facing 90 degree side profile. BOTTOM ROW left to right: 120 degrees rear three-quarter with chest no longer visible, then 150 degrees nearly back with face hidden, then straight 180 degree rear view fully facing away. Heads, torsos, hips and boots rotate together, arms hanging naturally, identical posture, fit, materials and seams. Each cell is transparent behind the head-to-toe person. Use real alpha transparency throughout. No captions, borders, ground, shadows, tools or props.
+
+glide
+Make a photographic model rotation contact sheet using the existing full body model image as an exact identity, clothing, lighting and framing reference. Retain the bird camouflage sleeves and plain olive torso in side and rear views. The front GLIDE lettering is never printed on the back. Six full-body figures in a precise equal 3-column by 2-row grid, centered in their individual cells, same scale and standing posture, every figure completely separate with a small clear margin on all sides. Wide landscape overall, maximum resolution. Each figure turns the SAME direction toward frame right as the sequence advances. TOP ROW left to right: rotates 30 degrees toward frame right, then 60 degrees toward frame right, then exact right-facing 90 degree side profile. BOTTOM ROW left to right: 120 degrees rear three-quarter with chest no longer visible, then 150 degrees nearly back with face hidden, then straight 180 degree rear view fully facing away. Heads, torsos, hips and boots rotate together, arms hanging naturally, identical posture, fit, materials and seams. Each cell is transparent behind the head-to-toe person. Use real alpha transparency throughout. No captions, borders, ground, shadows, tools or props.

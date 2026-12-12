@@ -1,0 +1,191 @@
+:root {
+  --forest-night: #242424;
+  --forest-floor: #333333;
+  --forest-paper: #f3eedf;
+  --forest-sun: #e5c48d;
+}
+
+.forest-depth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  perspective-origin: 60% 46%;
+  --forest-pitch: 0deg;
+  --forest-yaw: 0deg;
+  --forest-travel: 0px;
+  --forest-play: paused;
+}
+
+.forest-depth[data-awake='true'] { --forest-play: running; }
+.forest-camera,
+.forest-flight,
+.forest-butterfly { transform-style: preserve-3d; }
+
+.forest-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 60% 46%;
+}
+
+.forest-beams, .forest-mist, .forest-pollen {
+  position: absolute;
+  inset: -5%;
+}
+
+.forest-beams {
+  background: conic-gradient(from 130deg at 88% -16%,
+    transparent 0deg 24deg, #ffe8ac1a 26deg, transparent 29deg 32deg,
+    #ffe9b929 35deg, transparent 40deg 45deg, #efefef1c 48deg, transparent 54deg);
+  transform-origin: 88% 0;
+}
+
+.forest-mist {
+  background:
+    radial-gradient(ellipse at 21% 92%, #bbbbbb2b 0, transparent 36%),
+    radial-gradient(ellipse at 85% 83%, #e1c39e1e 0, transparent 32%);
+  transform: translateZ(-22px);
+}
+
+.forest-frond {
+  position: absolute;
+  top: -4%;
+  width: clamp(120px, 22%, 310px);
+  height: auto;
+}
+
+.forest-frond-left {
+  left: -5%;
+  opacity: .36;
+  filter: blur(1.5px);
+  transform-origin: top left;
+}
+
+.forest-frond-right {
+  top: -12px;
+  right: -1.5%;
+  width: clamp(126px, 18%, 258px);
+  opacity: .53;
+  filter: blur(.9px);
+  transform-origin: top right;
+}
+
+.forest-flight {
+  position: absolute;
+  left: 73%;
+  top: 37%;
+  width: clamp(38px, 3.8vw, 65px);
+  aspect-ratio: 1.65;
+  transform: rotateZ(-22deg) translateZ(50px);
+}
+
+.forest-butterfly {
+  position: relative;
+  height: 100%;
+  transform: rotateX(32deg) rotateY(-15deg);
+}
+
+.forest-butterfly::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 33%;
+  width: 2px;
+  height: 42%;
+  border-radius: 100%;
+  background: #34291f;
+}
+
+.forest-wing {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+}
+
+.forest-wing-left { transform: rotateY(164deg); }
+.forest-wing-right { transform: rotateY(10deg); }
+
+.forest-pollen { transform: translateZ(40px); }
+.forest-pollen i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffdc89;
+  border-radius: 50%;
+  box-shadow: 0 0 5px 1px #fdd27694;
+  opacity: .5;
+}
+.forest-pollen i:nth-child(1) { left: 15%; top: 66%; --phase: -2s; }
+.forest-pollen i:nth-child(2) { left: 44%; top: 49%; --phase: -6s; }
+.forest-pollen i:nth-child(3) { left: 67%; top: 54%; --phase: -4s; }
+.forest-pollen i:nth-child(4) { left: 85%; top: 83%; --phase: -8s; }
+.forest-pollen i:nth-child(5) { left: 75%; top: 28%; --phase: -1s; }
+.forest-pollen i:nth-child(6) { left: 35%; top: 87%; --phase: -5s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .forest-camera {
+    transform: rotateX(var(--forest-pitch)) rotateY(var(--forest-yaw)) translateZ(var(--forest-travel));
+    transition: transform 380ms cubic-bezier(.2,.7,.26,1);
+  }
+  .forest-beams { animation: forest-sunlight 14s ease-in-out infinite alternate; }
+  .forest-mist { animation: forest-low-mist 21s ease-in-out infinite alternate; }
+  .forest-frond-left { animation: forest-distant-leaves 9s ease-in-out -4s infinite alternate; }
+  .forest-frond-right { animation: forest-close-leaves 7s ease-in-out -1s infinite alternate; }
+  .forest-flight { animation: forest-glide 18s ease-in-out -4s infinite; }
+  .forest-wing-right { animation: forest-right-beat .78s ease-in-out -120ms infinite alternate; }
+  .forest-wing-left { animation: forest-left-beat .78s ease-in-out -120ms infinite alternate; }
+  .forest-pollen i { animation: forest-float 9s ease-in-out var(--phase) infinite; }
+  .forest-camera :is(.forest-beams, .forest-mist, .forest-frond, .forest-flight, .forest-wing, i) {
+    animation-play-state: var(--forest-play);
+  }
+
+  @keyframes forest-sunlight {
+    from { opacity: .44; transform: translateZ(-55px) rotate(-3deg) scale(1.14); }
+    to { opacity: .98; transform: translateZ(-55px) rotate(3deg) scale(1.14); }
+  }
+  @keyframes forest-low-mist {
+    from { transform: translate3d(-3%, 1%, -22px); }
+    to { transform: translate3d(5%, -2%, -22px); }
+  }
+  @keyframes forest-distant-leaves {
+    from { transform: translateZ(-40px) rotate(-3deg); }
+    to { transform: translateZ(-40px) rotate(2deg); }
+  }
+  @keyframes forest-close-leaves {
+    from { transform: translateZ(56px) rotate(-1deg); }
+    to { transform: translateZ(66px) rotate(3deg); }
+  }
+  @keyframes forest-glide {
+    0%, 100% { transform: translate3d(0, 0, 50px) rotateZ(-22deg); }
+    24% { transform: translate3d(-5vw, -2vh, 88px) rotateZ(-48deg); }
+    54% { transform: translate3d(-1vw, -6vh, 12px) rotateZ(26deg); }
+    79% { transform: translate3d(4vw, -3vh, -55px) rotateZ(41deg); }
+  }
+  @keyframes forest-right-beat {
+    0%, 78% { transform: rotateY(-63deg); }
+    18%, 100% { transform: rotateY(7deg); }
+    44% { transform: rotateY(-70deg); }
+    65% { transform: rotateY(4deg); }
+  }
+  @keyframes forest-left-beat {
+    0%, 78% { transform: rotateY(243deg); }
+    18%, 100% { transform: rotateY(173deg); }
+    44% { transform: rotateY(250deg); }
+    65% { transform: rotateY(176deg); }
+  }
+  @keyframes forest-float {
+    0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    22%, 63% { opacity: .75; }
+    96% { opacity: 0; transform: translate3d(26px, -38px, 16px); }
+  }
+}
+
+@media (max-width: 640px) {
+  .forest-frond-left { width: 28%; }
+  .forest-frond-right { width: 24%; top: -6px; }
+  .forest-flight { left: 83%; top: 28%; width: 34px; }
+}

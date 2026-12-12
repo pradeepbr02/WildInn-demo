@@ -1,0 +1,34 @@
+@font-face {
+  font-family: Switzer;
+  src: url('../../public/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Switzer;
+  src: url('../../public/fonts/Switzer-VariableItalic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../../public/fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../../public/fonts/InstrumentSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --wild-font: Switzer, 'Noto Sans Kannada', Arial, sans-serif;
+  --wild-display-font: 'Instrument Serif', Switzer, 'Noto Sans Kannada', Georgia, serif;
+}

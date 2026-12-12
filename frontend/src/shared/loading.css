@@ -1,0 +1,56 @@
+.wild-loading-ring {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--wild-ring-size, 44px);
+  height: var(--wild-ring-size, 44px);
+  border: 1px solid rgb(250 247 242 / 35%);
+  border-radius: 50%;
+  color: #faf7f2;
+  background: rgb(10 10 10 / 85%);
+  visibility: hidden;
+  animation: wild-loading-visible 0s 320ms forwards;
+}
+
+.wild-loading-ring::before {
+  content: '';
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(250 247 242 / 35%);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+
+.wild-image-progress {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.wild-page-progress {
+  display: grid;
+  min-height: 45vh;
+  place-items: center;
+}
+
+@keyframes wild-loading-visible {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wild-loading-ring::before {
+    animation: wild-loading-spin 800ms linear infinite;
+  }
+}
+
+@keyframes wild-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

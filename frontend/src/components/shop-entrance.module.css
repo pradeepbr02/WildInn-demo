@@ -1,0 +1,150 @@
+.entrance {
+  --inset: clamp(24px, 5vw, 88px);
+  --paper: #fff3d9;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 72% 33%, #556f48, transparent 56%), linear-gradient(118deg, #102a22, #243e35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  min-height: clamp(430px, 69svh, 790px);
+}
+
+.backdrop, .backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.backdrop img { display: block; object-fit: cover; object-position: 62% 66%; }
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0b211be3 4%, #0e241bbb 25%, #0e241b25 56%, transparent 82%),
+    linear-gradient(0deg, #0d251cf0, #0d251c17 39%, transparent 62%);
+}
+
+.inset {
+  position: relative;
+  max-width: 1880px;
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(25px, 4vw, 68px) var(--inset);
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(10px, 3vw, 56px);
+  align-items: center;
+}
+
+.copy { position: relative; z-index: 1; }
+
+.eyebrow {
+  font-weight: 600;
+  font-size: .75rem;
+  line-height: 1.3;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.copy .eyebrow {
+  margin: 0 0 clamp(14px, 1.3vw, 22px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #fff0cf;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: #dbae6e;
+}
+
+.copy h1 {
+  margin: 0;
+  color: #fff7e5;
+  font-size: clamp(55px, 7.1vw, 132px);
+  letter-spacing: -.025em;
+  line-height: .99;
+}
+
+.copy h1 em { display: block; color: #f3cd89; }
+.copy .description {
+  margin: clamp(7px, 1.3vw, 18px) 0 0;
+  color: var(--paper);
+  font-size: clamp(1.02rem, 2.1vw, 1.5rem);
+  line-height: 1.3;
+}
+.links { margin-top: clamp(20px, 2.4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.links a { display: inline-flex; gap: 11px; align-items: center; justify-content: center; min-height: 46px; font-weight: 600; }
+.shopLink {
+  margin-inline-end: 44px;
+  color: #ffe0a5;
+  text-decoration: underline;
+  text-decoration-color: #ffe0a5a6;
+  text-underline-offset: .28em;
+}
+.fieldLink { color: var(--paper); }
+.fieldLink svg { color: #f2cc8f; }
+
+.hutStage {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: clamp(285px, 37vw, 535px);
+  perspective: 950px;
+  border-radius: 18px;
+}
+
+.hutStage::before {
+  content: '';
+  position: absolute;
+  inset: auto 5% 8% 7%;
+  height: 11%;
+  background: radial-gradient(ellipse, #081414c7, #0d171470 44%, transparent 72%);
+  pointer-events: none;
+}
+
+.hutStage img {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: 88%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  filter: drop-shadow(4px 13px 18px #07171282);
+}
+
+.entrance a:focus-visible { outline: 2px solid #ffdc97; outline-offset: 3px; }
+@media (hover: hover) {
+  .shopLink:hover { text-decoration-color: currentColor; }
+  .fieldLink:hover { text-decoration: underline; text-underline-offset: .24em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shopLink { transition: text-decoration-color .2s; }
+  .hutStage img {
+    transform: rotateY(calc(var(--hut-x, 0) * 5deg)) rotateX(calc(var(--hut-y, 0) * -3deg));
+    transition: transform .48s cubic-bezier(.19,.8,.25,1);
+  }
+}
+
+@media (max-width: 700px) {
+  .entrance { --inset: clamp(16px, 5vw, 30px); min-height: 0; }
+  .backdrop img { object-position: center 74%; transform: scaleY(1.09); transform-origin: top; }
+  .shade { background: linear-gradient(180deg, #0b201bd9, #0b201b6e 42%, transparent 68%, #0b201be8); }
+  .inset { padding: 26px var(--inset) 17px; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .copy .eyebrow { font-size: .67rem; margin-bottom: 6px; }
+  .eyebrow::before { width: 23px; }
+  .copy h1 { font-size: clamp(45px, 11.2vw, 75px); }
+  .copy h1 em { display: inline; }
+  .links { margin-top: 12px; gap: 4px 16px; }
+  .links a { min-height: 44px; font-size: .9rem; gap: 7px; }
+  .shopLink { margin-inline-end: 0; }
+  .hutStage { height: clamp(218px, 69vw, 392px); }
+}
+@media (max-width: 360px) {
+  .inset { padding-block-end: 20px; }
+  .links a { font-size: .86rem; }
+  .fieldLink svg { display: none; }
+  .links { column-gap: 13px; }
+}

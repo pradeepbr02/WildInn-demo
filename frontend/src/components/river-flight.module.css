@@ -1,0 +1,112 @@
+.flock { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flock {
+    --play: paused;
+    --cycle: 21s;
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translate3d(calc(var(--look-x, 0) * -7px), calc(var(--travel, 0) * -3vh), 0);
+  }
+
+  [data-awake='true'][data-ready='true'] > .flock { --play: running; }
+
+  /* Animate a scene-sized plane so the flight path scales with the image crop. */
+  .path {
+    --launch: .15s;
+    --span: clamp(25px, 2.9vw, 48px);
+    --beat: 2.24s;
+    position: absolute;
+    inset: 0;
+    animation: river-crossing var(--cycle) linear var(--launch) infinite both;
+    animation-play-state: var(--play);
+  }
+
+  .path:nth-child(2) {
+    --launch: .91s;
+    --span: clamp(18px, 2.2vw, 34px);
+    --beat: 1.93s;
+    margin-top: -2.8%;
+    opacity: .83;
+  }
+
+  .path:nth-child(3) {
+    --launch: 1.42s;
+    --span: clamp(15px, 1.8vw, 29px);
+    --beat: 1.78s;
+    margin-top: .7%;
+    opacity: .72;
+  }
+
+  .bird {
+    position: relative;
+    width: var(--span);
+    aspect-ratio: 2 / 1;
+    perspective: 95px;
+    transform-style: preserve-3d;
+    animation: bank-turn var(--cycle) linear var(--launch) infinite both;
+    animation-play-state: var(--play);
+  }
+
+  .body, .nearWing, .farWing { position: absolute; display: block; }
+  .body {
+    inset: 2% 37% 0;
+    background: linear-gradient(100deg, #484538, #252c28 48%, #3a3c32);
+    clip-path: polygon(48% 0, 60% 16%, 75% 23%, 73% 52%, 60% 68%, 76% 100%, 48% 85%, 17% 100%, 37% 66%, 26% 44%, 32% 22%, 43% 14%);
+  }
+
+  .nearWing, .farWing {
+    top: 16%;
+    width: 49%;
+    height: 70%;
+    animation: beat-and-soar var(--beat) ease-in-out infinite;
+    animation-play-state: var(--play);
+  }
+
+  .farWing {
+    --side: -1;
+    right: 49%;
+    transform-origin: right 45%;
+    background: linear-gradient(172deg, #786c50, #47493d 38%, #343d32 78%);
+    clip-path: polygon(100% 27%, 72% 12%, 54% 7%, 35% 14%, 14% 49%, 0 94%, 14% 72%, 34% 49%, 50% 39%, 70% 46%, 100% 68%);
+  }
+
+  .nearWing {
+    --side: 1;
+    left: 49%;
+    transform-origin: left 45%;
+    background: linear-gradient(180deg, #807252, #363c30 31%, #252c27 78%);
+    clip-path: polygon(0 27%, 28% 12%, 46% 7%, 65% 14%, 86% 49%, 100% 94%, 86% 72%, 66% 49%, 50% 39%, 30% 46%, 0 68%);
+  }
+
+  /* Rise above the animal, then descend into the darker trees on the left. */
+  @keyframes river-crossing {
+    0%        { transform: translate3d(105%, 39%, 0); visibility: visible; }
+    5%        { transform: translate3d(91%, 25%, 0); }
+    10%       { transform: translate3d(76%, 13%, 0); }
+    17%       { transform: translate3d(55%, 9%, 0); }
+    24%       { transform: translate3d(34%, 14%, 0); }
+    31%       { transform: translate3d(14%, 24%, 0); }
+    40%, 100% { transform: translate3d(-13%, 31%, 0); visibility: hidden; }
+  }
+
+  @keyframes bank-turn {
+    0%, 40%, 100% { transform: rotateZ(-6deg) rotateX(42deg) rotateZ(-65deg) scale(.82); }
+    10% { transform: rotateZ(13deg) rotateX(28deg) rotateZ(-64deg) scale(.93); }
+    22% { transform: rotateZ(-14deg) rotateX(48deg) rotateZ(-72deg) scale(1.04); }
+    32% { transform: rotateZ(-22deg) rotateX(50deg) rotateZ(-66deg) scale(1.09); }
+  }
+
+  @keyframes beat-and-soar {
+    0%, 9%, 21%, 34%, 46% { transform: rotateY(calc(var(--side) * 49deg)); }
+    4%, 15%, 27%, 40% { transform: rotateY(calc(var(--side) * -34deg)); }
+    54%, 77%, 100% { transform: rotateY(calc(var(--side) * 10deg)); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .flock { --cycle: 16s; }
+}

@@ -1,0 +1,37 @@
+{
+  "entrance": {
+    "src": "/media/product-20135c4cbe806a95707e76ce",
+    "alt": "An inviting path disappearing between deep green forest trees",
+    "position": "center 55%"
+  },
+  "mist": {
+    "src": "/media/product-3f7d145aa6a8709aec9405f0",
+    "alt": "Clouds of mist moving across an evergreen forest in the mountains",
+    "position": "center 60%"
+  },
+  "woodland": {
+    "src": "/media/product-b62fd1f337bbea3c5b87b365",
+    "alt": "Quiet woodland trees fading into soft morning mist",
+    "position": "center 52%"
+  },
+  "canopy": {
+    "src": "/media/product-acc13adea332b8b9ab7da8d5",
+    "alt": "Looking upward through layers of sunlit leaves into a dense forest canopy",
+    "position": "center 42%"
+  },
+  "rainforest": {
+    "src": "/media/product-ce34d7f677453fbdb362d33f",
+    "alt": "Lush ferns and moss-covered trees deep inside the Hoh Rain Forest",
+    "position": "center 52%"
+  },
+  "waterfall": {
+    "src": "/media/product-e22127d653a905a4f064873a",
+    "alt": "Tree ferns framing a waterfall in a lush tropical rainforest",
+    "position": "center 50%"
+  },
+  "undergrowth": {
+    "src": "/media/product-2fedf68efd80b3042cc5c282",
+    "alt": "Warm sunlight falling through the leafy undergrowth of a wild forest",
+    "position": "center 50%"
+  }
+}

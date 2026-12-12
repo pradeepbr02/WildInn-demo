@@ -1,0 +1,163 @@
+.scene {
+  --look-x: 0;
+  --look-y: 0;
+  --travel: 0;
+  --focus: 70% 41%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  perspective: 960px;
+  perspective-origin: var(--focus);
+  background: #192823;
+}
+
+.approach {
+  position: absolute;
+  inset: -3%;
+}
+
+.bank {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--focus);
+}
+
+.crop,
+.crop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waterCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.crop img { object-fit: cover; object-position: var(--focus); }
+
+.mist {
+  position: absolute;
+  top: 43%;
+  left: 29%;
+  width: 75%;
+  height: 27%;
+  background: radial-gradient(ellipse at 68% 60%, #f6d69c20, transparent 58%),
+    radial-gradient(ellipse at 37% 72%, #d9ded019, transparent 43%);
+}
+
+/* The photographed trunk extends beyond the frame. Only its inner edge and leaves
+   intrude on the riverbank, so a small camera move has a strong depth cue. */
+.near {
+  position: absolute;
+  right: 0;
+  top: -17%;
+  height: 137%;
+  aspect-ratio: 2 / 3;
+  transform: translateX(66%);
+}
+
+.trunk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: scaleX(-1) rotate(7deg);
+  filter: brightness(.54) saturate(.72) blur(1.6px);
+}
+
+.canopy {
+  position: absolute;
+  left: -4%;
+  top: -7%;
+  width: clamp(215px, 39vw, 850px);
+  transform-origin: 0 0;
+}
+
+.bough {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 10%;
+  filter: brightness(.76) saturate(.82) blur(1px);
+}
+
+@media (max-width: 700px) {
+  .scene { --focus: 51% 38%; }
+  .near { right: -9%; }
+  .canopy { width: 53%; top: -3%; left: -9%; }
+}
+
+.scene.panel { --focus: 51% 15%; }
+.panel .canopy { width: 58%; }
+.panel .near { right: -7%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { --arrival: paused; }
+  .scene[data-ready='true'][data-awake='true'] { --arrival: running; }
+
+  .bank {
+    animation: enter-bank 2250ms cubic-bezier(.19,.7,.24,1) both var(--arrival);
+  }
+
+  .trunk { animation: pass-tree 2200ms cubic-bezier(.19,.7,.24,1) both var(--arrival); }
+  .bough { animation: brush-past 2300ms cubic-bezier(.19,.7,.24,1) both var(--arrival); }
+
+  @keyframes enter-bank {
+    from { transform: scale(.985); }
+    to { transform: scale(1.055); }
+  }
+
+  @keyframes pass-tree {
+    from { translate: -15vw 2%; }
+    to { translate: 1vw 0; }
+  }
+
+  @keyframes brush-past {
+    from { transform: translate(4%, 17%) rotate(5deg) scale(1.08); }
+    to { transform: translate(-2%, 0) rotate(-2deg); }
+  }
+
+  .approach {
+    transform: translate3d(
+      calc(var(--look-x) * -6px),
+      calc(var(--look-y) * -4px + var(--travel) * 13px),
+      calc(var(--travel) * 145px)
+    );
+    transition: transform 160ms ease-out;
+  }
+
+  .near {
+    translate: calc(var(--look-x) * -28px + var(--travel) * 21vw)
+      calc(var(--look-y) * -11px - var(--travel) * 3vh);
+    transition: translate 170ms ease-out;
+  }
+
+  .canopy {
+    transform: translate3d(calc(var(--look-x) * -22px - var(--travel) * 9vw),
+      calc(var(--look-y) * -12px - var(--travel) * 8vh), 34px)
+      rotate(calc(var(--look-x) * 1deg - var(--travel) * 5deg));
+    transition: transform 190ms ease-out;
+  }
+
+  .panel .near {
+    translate: calc(var(--look-x) * -24px + var(--travel) * 10vw)
+      calc(var(--look-y) * -9px - var(--travel) * 2vh);
+  }
+
+  .mist {
+    transform: translate3d(calc(var(--look-x) * -9px), calc(var(--travel) * -3vh), 20px);
+    transition: transform 150ms ease-out;
+    animation: drift 12s ease-in-out -4s infinite alternate var(--arrival);
+  }
+
+  @keyframes drift {
+    from { translate: -4% 1%; opacity: .32; }
+    to { translate: 4% -3%; opacity: .95; }
+  }
+}

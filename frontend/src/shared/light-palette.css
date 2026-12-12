@@ -1,0 +1,11 @@
+:root {
+  --light-paper: #fffdf9;
+  --light-surface: #f8f4ee;
+  --light-raised: #f0e9df;
+  --light-taupe: #e0d0be;
+  --light-ink: #251e18;
+  --light-muted: #645548;
+  --light-accent: #77563d;
+  --light-line: #d9cdbf;
+  --light-gradient: linear-gradient(112deg, #faf7f2 8%, #f1e7d9 56%, #d8c2aa 100%);
+}

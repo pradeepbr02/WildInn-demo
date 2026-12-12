@@ -1,0 +1,73 @@
+.ri-theme-toggle { flex: none; }
+
+:root:not([data-store-theme='dark']) .reference-store {
+  color-scheme: light;
+  --store-black: var(--light-paper);
+  --store-surface: var(--light-surface);
+  --store-raised: var(--light-raised);
+  --store-accent: var(--light-accent);
+  --store-editorial: var(--light-gradient);
+  --store-action: var(--light-ink);
+  --store-action-ink: #fffdf9;
+  --ri-ink: var(--light-ink);
+  --ri-muted: var(--light-muted);
+  --ri-line: var(--light-line);
+  --ri-green: #614631;
+  --footer-background: #f0e9df;
+  --footer-ink: var(--light-ink);
+  --footer-muted: var(--light-muted);
+  --footer-border: var(--light-line);
+  --forest-night: var(--light-raised);
+  --forest-floor: var(--light-taupe);
+  --forest-paper: var(--light-ink);
+  --forest-sun: var(--light-accent);
+  color: var(--ri-ink);
+}
+
+:root:not([data-store-theme='dark']) .reference-store .ri-header,
+:root:not([data-store-theme='dark']) .reference-store .ri-announcement {
+  background: var(--light-paper);
+  color: var(--light-ink);
+  border-color: var(--light-line);
+}
+:root:not([data-store-theme='dark']) .reference-store .ri-announcement { background: var(--light-surface); }
+:root:not([data-store-theme='dark']) .reference-store .collection-catalogue {
+  --catalogue-rule: var(--light-line);
+  --catalogue-dark: var(--light-raised);
+  --catalogue-tile: var(--light-taupe);
+}
+:root:not([data-store-theme='dark']) .reference-store .collection-links a[aria-current='page'],
+:root:not([data-store-theme='dark']) .reference-store .auth-tabs > button.selected {
+  color: var(--light-ink);
+}
+:root:not([data-store-theme='dark']) .reference-store :is(.product-stage, .cart-item-image, .bag-preview-photo, .ri-search-photo) {
+  background: var(--light-gradient);
+}
+:root:not([data-store-theme='dark']) .reference-store :is(.button.primary, .ri-pill:not([disabled]), .bag-preview-checkout, .ri-quick-button, .ri-size-choices button.selected) {
+  color: var(--light-paper);
+  background: var(--light-ink);
+  border-color: var(--light-ink);
+}
+:root:not([data-store-theme='dark']) .reference-store :is(.button.primary, .ri-pill:not([disabled]), .bag-preview-checkout, .ri-quick-button):hover {
+  color: var(--light-paper);
+  background: #49392b;
+}
+:root:not([data-store-theme='dark']) .reference-store .account-page .page-title {
+  background: var(--light-gradient);
+}
+:root:not([data-store-theme='dark']) .reference-store :is(.checkout-preview-note, .error-panel) {
+  color: #743d29;
+  background: #f8eae0;
+  border-color: #d2a997;
+}
+:root:not([data-store-theme='dark']) .reference-store .error-panel p { color: inherit; }
+:root:not([data-store-theme='dark']) .reference-store :is(.assistant-panel, .assistant-header, .assistant-launcher, .assistant-message, .assistant-form input, .assistant-shortcuts > *) {
+  background: var(--light-surface);
+  color: var(--light-ink);
+  border-color: var(--light-line);
+}
+:root:not([data-store-theme='dark']) .reference-store .assistant-message.customer { background: var(--light-raised); }
+:root:not([data-store-theme='dark']) .reference-store .assistant-message a { color: var(--light-accent); }
+:root:not([data-store-theme='dark']) .reference-store .assistant-shortcuts > *:hover { background: var(--light-raised); }
+:root:not([data-store-theme='dark']) .reference-store .bag-preview-photo .food-visual { background: var(--light-raised); }
+
