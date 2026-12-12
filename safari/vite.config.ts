@@ -8,7 +8,7 @@ export default defineConfig({
   base: `${safariBase}/`,
   plugins: [react(), tailwindcss()],
   resolve: {
-    dedupe: ['react', 'react-dom'],
+    dedupe: ['react', 'react-dom', 'lucide-react'],
     alias: {
       '@': path.resolve(__dirname, '.'),
       '@wild': path.resolve(__dirname, '../frontend/src/shared'),
