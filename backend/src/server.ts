@@ -1,14 +1,35 @@
 import mongoose from 'mongoose';
 import type { RequestHandler } from 'express';
 import { createApp } from './app.js';
-import { readConfig } from './config.js';
-import { connectDatabase } from './db.js';
+import { ConfigurationError, readConfig } from './config.js';
+import { connectDatabase, DatabaseTopologyError } from './db.js';
 import { runReservationExpiry } from './modules/checkout/reservation-expiry.js';
+
+function databaseStartupMessage(error: unknown) {
+  if (error instanceof DatabaseTopologyError) return error.message;
+  const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+  if (code === 18 || code === 8000)
+    return 'MongoDB authentication failed. Check the Atlas database user and password in MONGODB_URI.';
+  if (code === 'ENOTFOUND' || code === 'ENODATA' || code === 'ECONNREFUSED')
+    return 'MongoDB hostname lookup or connection failed. Check the cluster address and status.';
+  if (error instanceof Error && error.name === 'MongoParseError')
+    return 'MONGODB_URI is malformed. Use the Atlas driver connection string and percent-encode special characters in credentials.';
+  if (error instanceof Error && error.name === 'MongooseServerSelectionError')
+    return 'MongoDB connection timed out. Check the cluster status and add the Render service outbound IP ranges to the Atlas project IP access list.';
+  return 'MongoDB connection failed. Check MONGODB_URI, the database user, and the Atlas project IP access list.';
+}
 
 async function main() {
   const config = readConfig();
   const demoCheckoutEnabled = config.DEMO_CHECKOUT_ENABLED === 'true';
-  await connectDatabase(config.MONGODB_URI, config.NODE_ENV === 'production');
+  try {
+    await connectDatabase(config.MONGODB_URI, config.NODE_ENV === 'production');
+  } catch (error) {
+    console.error(`API startup failed. ${databaseStartupMessage(error)}`);
+    await mongoose.disconnect();
+    process.exitCode = 1;
+    return;
+  }
   const safari = config.STORE_ONLY === 'true' ? undefined : (await import(
     new URL('../../safari/server/api.js', import.meta.url).href
   )) as { createApiApp: () => RequestHandler };
@@ -41,7 +62,10 @@ async function main() {
   process.on('SIGTERM', shutdown);
 }
 
-main().catch(() => {
-  console.error('API startup failed. Check configuration and MongoDB connectivity.');
+main().catch(async (error: unknown) => {
+  console.error(error instanceof ConfigurationError
+    ? `API startup failed. ${error.message}`
+    : 'API startup failed while loading services. Set STORE_ONLY=true for the store API deployment.');
+  await mongoose.disconnect();
   process.exitCode = 1;
 });

@@ -17,11 +17,13 @@ const schema = z.object({
     .default('gemini-3.1-flash-lite'),
 });
 
+export class ConfigurationError extends Error {}
+
 export function readConfig() {
   const parsed = schema.safeParse(process.env);
   // Never print database URIs, which may contain credentials.
   if (!parsed.success)
-    throw new Error(
+    throw new ConfigurationError(
       `Invalid environment fields: ${parsed.error.issues.map((i) => i.path.join('.')).join(', ')}`,
     );
   return parsed.data;
