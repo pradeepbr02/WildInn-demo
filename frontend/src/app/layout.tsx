@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { default: 'Wild Inn | Safaris & Wildlife Shop', template: '%s | Wild Inn' },
   description:
     'Book guided wildlife safaris in South India or explore wildlife-inspired apparel and souvenirs from Wild Inn.',
-  icons: { icon: { url: '/entry/wild-inn.webp', type: 'image/webp' } },
+  icons: { icon: { url: '/entry/landing-v1/brand-126.webp', type: 'image/webp' } },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

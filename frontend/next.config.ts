@@ -28,6 +28,10 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        source: '/entry/landing-v1/:asset',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/fonts/Inter-normal.woff2',
         // The standalone review wheel loads the public font from a sandboxed frame.
         headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],

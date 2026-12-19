@@ -35,9 +35,8 @@ export function VisitorSignIn({ signedOut }: { signedOut?: boolean }) {
       }, signedOut === undefined ? 2700 : 1500);
     }
 
-    if (signedOut) offerSignIn();
-    else {
-      // The landing page has no storefront provider.
+    function checkSession() {
+      if (alreadyShown()) return;
       void api('auth/me', { signal: request.signal }).catch((error: unknown) => {
         if (!request.signal.aborted && error instanceof ApiError && error.status === 401) {
           offerSignIn();
@@ -45,9 +44,14 @@ export function VisitorSignIn({ signedOut }: { signedOut?: boolean }) {
       });
     }
 
+    if (signedOut) offerSignIn();
+    else if (document.readyState === 'complete') checkSession();
+    else window.addEventListener('load', checkSession, { once: true });
+
     return () => {
       request.abort();
       clearTimeout(timer);
+      window.removeEventListener('load', checkSession);
     };
   }, [signedOut]);
 
@@ -81,7 +85,7 @@ export function VisitorSignIn({ signedOut }: { signedOut?: boolean }) {
       <h2 id="visitor-sign-in-title">Welcome to Wild Inn.</h2>
       <p id="visitor-sign-in-copy">Sign in to manage your Wildlife Shop orders and saved bag.</p>
       <div className={styles.actions}>
-        <Link className={styles.signIn} href={`/account?next=${encodeURIComponent(returnTo)}`} onClick={close}>
+        <Link className={styles.signIn} href={`/account?next=${encodeURIComponent(returnTo)}`} prefetch={false} onClick={close}>
           Sign in <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
         <button type="button" className={styles.browse} onClick={close}>Keep browsing</button>

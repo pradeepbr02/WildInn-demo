@@ -7,6 +7,13 @@ import { absoluteUrl, pageMetadata, siteOrigin } from '@/lib/seo';
 import styles from './entry.module.css';
 import { VisitorSignIn } from '@/components/visitor-sign-in';
 
+const landingAssets = '/entry/landing-v1';
+const panelSizes = '(max-width: 720px) 100vw, 50vw';
+
+function panelSources(panel: 'safari' | 'shop', widths: number[]) {
+  return widths.map(width => `${landingAssets}/${panel}-${width}.webp ${width}w`).join(', ');
+}
+
 export const metadata = {
   ...pageMetadata(
     'South India Wildlife Safaris & Wildlife Souvenirs',
@@ -41,7 +48,7 @@ export default function EntryPage() {
 
       <header className={styles.splitHeader}>
         <h1 className={styles.brand}>
-          <img src="/entry/wild-inn.webp" alt="" width="42" height="42" />
+          <img src={`${landingAssets}/brand-126.webp`} alt="" width="42" height="42" />
           Wild Inn
         </h1>
         <nav className={styles.headerNav} aria-label="Wild Inn">
@@ -52,8 +59,9 @@ export default function EntryPage() {
 
       <main className={styles.split}>
         <section className={`${styles.panel} ${styles.safariPanel}`} aria-labelledby="safari-title">
-          <LandingImage className={styles.panelPhoto} src="/safari/img/hero-bandipur.webp"
-            alt="" fetchPriority="high" />
+          <LandingImage className={styles.panelPhoto} src={`${landingAssets}/safari-768.webp`}
+            srcSet={panelSources('safari', [480, 768, 1040, 1280])} sizes={panelSizes}
+            alt="" fetchPriority="high" decoding="async" />
           <div className={styles.panelContent}>
             <p className={styles.panelLabel}>Safari Booking</p>
             <h2 id="safari-title">Into the <em>wild.</em></h2>
@@ -64,7 +72,9 @@ export default function EntryPage() {
           </div>
         </section>
         <section className={`${styles.panel} ${styles.shopPanel}`} aria-labelledby="shop-title">
-          <LandingImage className={styles.panelPhoto} src="/entry/shop-counter.webp" alt="" />
+          <LandingImage className={styles.panelPhoto} src={`${landingAssets}/shop-960.webp`}
+            srcSet={panelSources('shop', [640, 960, 1440])} sizes={panelSizes}
+            alt="" loading="lazy" fetchPriority="low" decoding="async" />
           <div className={styles.panelContent}>
             <p className={styles.panelLabel}>Wildlife Shop</p>
             <h2 id="shop-title">Bring the <em>wild home.</em></h2>
