@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Columns2, Grid3X3, Plus, RefreshCw, SlidersHorizontal, Truck } from 'lucide-react';
 import { useStore } from './store-provider';
+import {
+  apparelCollectionKeys,
+  apparelCollections,
+  apparelCollectionProducts,
+  shopCollectionPath,
+  type ApparelCollection,
+} from '@/lib/apparel-collections';
 import { selectShopProducts, shopSortOptions } from '@/lib/shop-catalog';
 import { collectionDescription } from '@/lib/seo';
 import { FoodVisual } from './food-visual';
@@ -16,7 +23,7 @@ import { ProductPurchase } from './quick-shop';
 import { LazyProductGrid } from './lazy-product-grid';
 import { ProductStage } from './product-stage';
 
-import type { Product } from '@/lib/types';
+import { isShirtCategory, type Product } from '@/lib/types';
 import './collection-grid.css';
 
 export function CatalogError() {
@@ -34,7 +41,15 @@ export function CatalogError() {
 
 export { WildHome as Home } from './wild-home';
 
-export function Shop({ category, query }: { category: string; query: string }) {
+export function Shop({
+  category,
+  collection,
+  query,
+}: {
+  category: string;
+  collection?: ApparelCollection;
+  query: string;
+}) {
   const { products, categories, catalogError } = useStore();
   const router = useRouter();
   const [sort, setSort] = useState('featured');
@@ -43,20 +58,33 @@ export function Shop({ category, query }: { category: string; query: string }) {
   const [max, setMax] = useState('');
   const [filters, setFilters] = useState(false);
   const [compact, setCompact] = useState(false);
-  const filtered = selectShopProducts(products, categories, category, query, sort).filter(
+  const collectionInfo = collection && apparelCollections[collection];
+  const availableProducts = collection ? apparelCollectionProducts(products, collection) : products;
+  const availableCategories = collection
+    ? categories.filter((item) => isShirtCategory(item.slug))
+    : categories;
+  const filtered = selectShopProducts(
+    availableProducts,
+    availableCategories,
+    category,
+    query,
+    sort,
+  ).filter(
     (p) =>
       (!inStock || p.variants.some((v) => v.inStock)) &&
       (!min || (p.variants[0]?.pricePaise ?? 0) >= Number(min) * 100) &&
       (!max || (p.variants[0]?.pricePaise ?? 0) <= Number(max) * 100),
   );
-  const selectedCategory = categories.find((item) => item.slug === category);
+  const selectedCategory = availableCategories.find((item) => item.slug === category);
   const categoryCounts = new Map<string, number>();
-  for (const product of products) {
+  for (const product of availableProducts) {
     categoryCounts.set(product.category, (categoryCounts.get(product.category) ?? 0) + 1);
   }
   const title = query
     ? `Search results for “${query}”`
-    : (selectedCategory?.name ?? 'Wildlife collection');
+    : (collectionInfo?.title ?? selectedCategory?.name ?? 'Wildlife collection');
+  const description = collectionInfo?.description ??
+    (selectedCategory ? collectionDescription(selectedCategory) : undefined);
   const controls = (
     <>
       <label className="ri-stock-filter">
@@ -65,18 +93,14 @@ export function Shop({ category, query }: { category: string; query: string }) {
         In stock only
       </label>
       <label className="ri-filter-field">
-        Collection
+        Category
         <select
-          aria-label="Collection"
+          aria-label="Category"
           value={category}
-          onChange={(e) =>
-            router.push(
-              e.target.value ? `/shop?category=${encodeURIComponent(e.target.value)}` : '/shop',
-            )
-          }
+          onChange={(e) => router.push(shopCollectionPath(collection, e.target.value))}
         >
-          <option value="">All collections</option>
-          {categories.map((c) => (
+          <option value="">All categories</option>
+          {availableCategories.map((c) => (
             <option key={c.id} value={c.slug}>
               {c.name}
             </option>
@@ -124,7 +148,7 @@ export function Shop({ category, query }: { category: string; query: string }) {
           <Link href="/store">Home</Link>
           <span>/</span>
           <Link href="/shop">Products</Link>
-          {(category || query) && (
+          {(category || collection || query) && (
             <>
               <span>/</span>
               <span aria-current="page">{title}</span>
@@ -133,19 +157,29 @@ export function Shop({ category, query }: { category: string; query: string }) {
         </nav>
         <header className="ri-collection-heading">
           <h1>{title}</h1>
-          {selectedCategory && !query && <p>{collectionDescription(selectedCategory)}</p>}
+          {!query && description && <p>{description}</p>}
         </header>
         <div className="collection-layout">
           <aside className="collection-index">
             <h2>Collections</h2>
-            <nav className="collection-links" aria-label="Filter categories">
-              <Link href="/shop" aria-current={!category ? 'page' : undefined}>
+            <nav className="collection-links" aria-label="Browse collections and categories">
+              <Link href="/shop" aria-current={!category && !collection ? 'page' : undefined}>
                 All products <small>{products.length}</small>
               </Link>
-              {categories.map((c) => (
+              {apparelCollectionKeys.map((key) => (
+                <Link
+                  key={key}
+                  href={shopCollectionPath(key)}
+                  aria-current={collection === key && !category ? 'page' : undefined}
+                  prefetch={false}
+                >
+                  {apparelCollections[key].label}
+                </Link>
+              ))}
+              {availableCategories.map((c) => (
                 <Link
                   key={c.id}
-                  href={`/shop?category=${c.slug}`}
+                  href={shopCollectionPath(collection, c.slug)}
                   aria-current={category === c.slug ? 'page' : undefined}
                 >
                   {c.name} <small>{categoryCounts.get(c.slug) ?? 0}</small>
@@ -183,9 +217,9 @@ export function Shop({ category, query }: { category: string; query: string }) {
             </div>
             <CatalogError />
             <LazyProductGrid
-              key={JSON.stringify([category, query, sort, inStock, min, max])}
+              key={JSON.stringify([collection, category, query, sort, inStock, min, max])}
               products={filtered}
-              categories={categories}
+              categories={availableCategories}
               grouped={sort === 'category' || sort === 'category-desc'}
             />
             {!filtered.length && !catalogError && (

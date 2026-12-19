@@ -239,9 +239,9 @@
 }
 
 .storeRack {
-  --hook-top: 13%;
+  --hook-top: 9%;
   --shirt-height: clamp(188px, 24vw, 350px);
-  height: clamp(315px, 36vw, 490px);
+  height: clamp(260px, 31vw, 423px);
   border: 0;
   border-radius: 0;
   color: var(--ri-ink);
@@ -260,25 +260,41 @@
   box-shadow: 0 3px 6px #0006;
   pointer-events: none;
 }
-.storeRack .slots { display: flex; inset-inline: 5%; }
+.storeRack .slots { display: flex; inset-inline: 10%; }
 .storeRack .slot { flex: 1 1 0; border-radius: 8px; }
-.storeRack .slot[data-presented='true'] { flex-grow: 1.48; }
+.storeRack .slot[data-presented='true'] { flex-grow: 1.9; }
 .storeRack .slot:focus-visible { outline: 2px solid currentColor; }
 .storeRack .hanger :is(.front, .side) { filter: drop-shadow(4px 15px 13px #0007); }
-.storeRack[data-rack-spotlight] .slot[data-presented='false'] .hanger { opacity: .48; filter: brightness(.75); }
-.storeRack[data-rack-spotlight] .slot[data-presented='true'] .hanger { translate: -50% -3px; }
-.storeRack .label {
-  bottom: 13px;
-  inset-inline: 6px;
-  min-height: 61px;
-  padding: 8px 3px 0;
-  border-color: var(--ri-line);
-  font-size: clamp(.77rem, 1.15vw, 1.08rem);
-  text-shadow: none;
+.storeRack[data-rack-spotlight] .slot[data-presented='false'] .hanger { opacity: .78; filter: brightness(.85); }
+.storeRack .slot[data-presented='true'] .hanger { scale: 1.07; }
+.rackSelection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-inline: 6%;
+  padding-block: 12px 4px;
+  border-block-start: 1px solid var(--ri-line);
+  line-height: 1.35;
 }
-.storeRack .label :is(small, svg) { color: var(--ri-muted); }
-.storeRack .slot[data-presented='true'] .label { border-color: var(--ri-muted); }
-.rackHint { color: var(--ri-muted); text-align: center; font-size: .83rem; margin: 10px 0 0; }
+.rackSelection strong, .rackSelection span { display: block; }
+.rackSelection strong { font-size: clamp(.95rem, 1.35vw, 1.1rem); }
+.rackSelection span { color: var(--ri-muted); font-size: .875rem; }
+.rackSelection button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ri-line);
+  border-radius: 6px;
+  color: var(--ri-ink);
+  font-size: .875rem;
+}
+.rackSelection button:hover { border-color: var(--ri-muted); }
+.rackSelection button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rackHint { color: var(--ri-muted); text-align: center; margin: 10px 0 0; font-size: .83rem; }
 .touchHint { display: none; }
 .storeDialog:global(.ri-dialog) { border-color: var(--ri-line); }
 .storeDialog .preview { background: var(--store-editorial, radial-gradient(ellipse at 50% 35%, #424242, #151515)); }
@@ -287,18 +303,21 @@
 .storeDialog .navigation { border-color: var(--ri-line); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .storeRack .slot { transition: flex-grow .36s ease; }
-  .storeRack .hanger { transition: opacity .45s ease, filter .45s ease, translate .45s ease; }
+  .storeRack .slot { transition: flex-grow .52s cubic-bezier(.22, .72, .24, 1); }
+  .storeRack .hanger { transition: opacity .4s, filter .4s, scale .52s cubic-bezier(.22, .72, .24, 1); }
+  .storeRack .slots { transform: translateX(calc(var(--finger-offset, 0) * 18px)); }
+  .storeRack:not([data-swiping]) .slots { transition: transform .4s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .storeRack[data-rack-spotlight] .slot[data-presented='true'] .hanger { translate: -50% 0; }
+  .storeRack .slot[data-presented='true'] .hanger { scale: 1; }
 }
 @media (pointer: coarse) {
   .mouseHint { display: none; }
   .touchHint { display: inline; }
 }
 @media (max-width: 760px) {
-  .storeRack { --shirt-height: clamp(116px, 37vw, 240px); height: clamp(218px, 62vw, 370px); }
-  .storeRack .slots { inset-inline: 2%; }
-  .storeRack .label { min-height: 51px; font-size: clamp(.66rem, 2.7vw, .92rem); bottom: 9px; }
+  .storeRack { --shirt-height: clamp(104px, 36vw, 220px); height: clamp(150px, 46vw, 282px); }
+  .storeRack .slots { inset-inline: 6%; }
+  .rackSelection { margin-inline: 4%; gap: 8px; }
+  .rackHint { font-size: .75rem; }
 }

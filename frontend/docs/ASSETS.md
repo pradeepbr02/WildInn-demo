@@ -1,5 +1,19 @@
 # Storefront assets
 
+## Wildlife conservation illustration
+
+The [current still](../public/forest/conservation-wildlife.webp) was generated with the built-in image tool using the supplied wildlife-and-Earth image as a composition reference.
+
+> Use case: stylized-concept. Create one original static website editorial image, landscape 3:2, for Wildinn's wildlife conservation section. Style reference: the attached image illustrates the idea of a central planet Earth surrounded by life on a living landscape. Create a fresh composition. A large recognizable blue-and-green Earth, Indian Ocean, East Africa and India facing camera. A continuous mossy forest clearing curves in front of the planet. A Bengal tiger on the lower left and an Asian elephant with calf on the right anchor the image; a spotted deer stands among ferns near the middle and a hornbill flies in the upper left. Let a short line of sal trees and fern fronds merge the globe with the foreground. Cohesive high-end 3D editorial diorama with believable wildlife anatomy, tactile moss and leaves, natural directional light, deep forest-green backdrop (#202d23), soft sage highlights and rich but restrained blues. Elegant and relatively uncluttered. Fit the globe, animals and bird well inside the frame with breathing room on every edge, especially left and right, for responsive cropping. No captions, labels, lettering, logos, watermarks, borders, UI, orbit rings or light markers. A single still, no motion.
+
+## Archived conservation globe
+
+The Earth texture and still are adapted from [NASA’s Blue Marble world map](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/). The globe adds illustrative forest-region markers. The wildlife inset reuses the Kabini tigress photograph by Kandukuru Nagarjun.
+
+## Store hero tiger portrait
+
+The [storefront tiger portrait](../public/store-hero/tiger-portrait.webp) reuses the “Through the grass” AI sample artwork from the portfolio shown in the design reference.
+
 ## Wildinn Store hut
 
 Built-in ImageGen created the transparent [black timber hut](../public/souvenirs/wildinn-store-hut.webp) using the supplied hut photo as an architectural reference and the catalog photos of Tiger Trails Tee and Glide Full Sleeve as references for the shirts inside.

@@ -1,6 +1,8 @@
 'use client';
 import {
   createContext,
+  Suspense,
+  use,
   useCallback,
   useContext,
   useEffect,
@@ -8,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { usePathname } from 'next/navigation';
 import { api, apiEnvelope, ApiError } from '@/lib/api';
 import { collectCatalog } from '@/lib/catalog-pages';
 import type { Address, Cart, CartInput, Category, Customer, Product } from '@/lib/types';
@@ -22,10 +25,14 @@ const emptyCart: Cart = {
 const guestKey = 'wild-inn-guest-cart-v1';
 const legacyGuestKey = 'wild-inn-guest-cart-v0';
 const catalogRetryDelays = [3000, 10000, 20000];
+type Catalog = { products: Product[]; categories: Category[]; error: string | null };
+type CatalogState = Catalog & { retryOnFailure: boolean };
+const emptyCatalog: Catalog = { products: [], categories: [], error: null };
 type Context = {
   products: Product[];
   categories: Category[];
   catalogError: string | null;
+  catalogPending: boolean;
   reloadCatalog: () => Promise<void>;
   customer: Customer | null;
   guestCheckout: boolean;
@@ -101,19 +108,29 @@ function guestCart(items: CartInput[], products: Product[]): Cart {
   };
 }
 
-export function StoreProvider({
-  children,
-  initial,
-}: {
-  children: ReactNode;
-  initial: { products: Product[]; categories: Category[]; error: string | null };
-}) {
-  const [products, setProducts] = useState(initial.products);
-  const [categories, setCategories] = useState(initial.categories);
-  const [catalogError, setCatalogError] = useState(initial.error);
+function CatalogBootstrap({ catalog, settle }: { catalog: Promise<Catalog>; settle: (snapshot: Catalog) => void }) {
+  const snapshot = use(catalog);
+  useEffect(() => settle(snapshot), [settle, snapshot]);
+  return null;
+}
+
+export function StoreProvider({ children, catalog }: { children: ReactNode; catalog: Promise<Catalog> }) {
+  const deferCatalog = usePathname() === '/store';
+  // Only the store home can render its editorial content independently of catalog data.
+  const initial = deferCatalog ? null : use(catalog);
+  const [catalogState, setCatalog] = useState<CatalogState | null>(() =>
+    initial && { ...initial, retryOnFailure: Boolean(initial.error) },
+  );
+  const activeCatalog = catalogState ?? initial;
+  const { products, categories, error: catalogError } = activeCatalog ?? emptyCatalog;
+  const catalogPending = !activeCatalog;
+  const settleCatalog = useCallback((snapshot: Catalog) => {
+    setCatalog(current => current ?? { ...snapshot, retryOnFailure: Boolean(snapshot.error) });
+  }, []);
   const [catalogRetry, setCatalogRetry] = useState(0);
   const [customer, setCustomer] = useState<Customer | null>(null);
-  const [ready, setReady] = useState(false);
+  const [sessionReady, setReady] = useState(false);
+  const ready = sessionReady && !catalogPending;
   const [visitorSignedOut, setVisitorSignedOut] = useState(false);
   const [cart, setCart] = useState<Cart>(emptyCart);
   const [busy, setBusy] = useState(false);
@@ -135,23 +152,24 @@ export function StoreProvider({
       const p = await collectCatalog(first, (page) =>
         apiEnvelope<Product[]>(`products?limit=40&page=${page}`),
       );
-      setProducts(p);
-      setCategories(c);
-      setCatalogError(null);
+      setCatalog(current => ({ products: p, categories: c, error: null, retryOnFailure: current?.retryOnFailure ?? false }));
     } catch (error) {
-      setCatalogError(error instanceof Error ? error.message : 'Could not load products.');
+      setCatalog(current => current && {
+        ...current,
+        error: error instanceof Error ? error.message : 'Could not load products.',
+      });
     }
   }, []);
 
-  const catalogUnavailable = Boolean(catalogError);
+  const catalogUnavailable = Boolean(catalogError && catalogState?.retryOnFailure);
   useEffect(() => {
     const delay = catalogRetryDelays[catalogRetry];
-    if (!initial.error || !catalogUnavailable || delay === undefined) return;
+    if (!catalogUnavailable || delay === undefined) return;
     const timer = setTimeout(() => {
       void reloadCatalog().then(() => setCatalogRetry((attempt) => attempt + 1));
     }, delay);
     return () => clearTimeout(timer);
-  }, [initial.error, catalogUnavailable, catalogRetry, reloadCatalog]);
+  }, [catalogUnavailable, catalogRetry, reloadCatalog]);
 
   async function loadCustomerCart(profile: Customer) {
     setCustomer(profile);
@@ -178,7 +196,7 @@ export function StoreProvider({
   useEffect(() => {
     let alive = true;
     const guest = readGuest();
-    setCart(guestCart(guest, initial.products));
+    setCart(guestCart(guest, products));
     void api<Customer>('auth/me')
       .then((profile) => {
         if (alive) return loadCustomerCart(profile);
@@ -289,6 +307,7 @@ export function StoreProvider({
         products,
         categories,
         catalogError,
+        catalogPending,
         reloadCatalog,
         customer: customer?.guest ? null : customer,
         guestCheckout: customer?.guest === true,
@@ -307,6 +326,11 @@ export function StoreProvider({
         refreshCart,
       }}
     >
+      {!catalogState && (
+        <Suspense fallback={null}>
+          <CatalogBootstrap catalog={catalog} settle={settleCatalog} />
+        </Suspense>
+      )}
       {children}
       <div className={`toast ${notice ? 'visible' : ''}`} role="status" aria-live="polite">
         {notice}

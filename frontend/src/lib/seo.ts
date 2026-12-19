@@ -44,7 +44,7 @@ export function pageMetadata(
       description,
       url: path,
       images: [image],
-      siteName: 'Wild Inn',
+      siteName: path === '/' ? 'Wild Inn' : 'Wildinn',
       type: 'website',
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },

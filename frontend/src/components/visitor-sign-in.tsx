@@ -82,7 +82,7 @@ export function VisitorSignIn({ signedOut }: { signedOut?: boolean }) {
       <button type="button" className={styles.close} aria-label="Dismiss sign-in prompt" onClick={close}>
         <X size={20} />
       </button>
-      <h2 id="visitor-sign-in-title">Welcome to Wild Inn.</h2>
+      <h2 id="visitor-sign-in-title">Welcome to Wildinn.</h2>
       <p id="visitor-sign-in-copy">Sign in to manage your Wildlife Shop orders and saved bag.</p>
       <div className={styles.actions}>
         <Link className={styles.signIn} href={`/account?next=${encodeURIComponent(returnTo)}`} prefetch={false} onClick={close}>

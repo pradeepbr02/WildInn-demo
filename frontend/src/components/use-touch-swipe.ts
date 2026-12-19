@@ -8,7 +8,7 @@ type SwipeOptions = {
   allowMouse?: boolean;
   allowButtons?: boolean;
   travelFraction?: number;
-  onStep: (direction: Direction) => void;
+  onStep: (direction: Direction, pointerType: string) => void;
   onContactChange?: (touching: boolean, offset?: number) => void;
 };
 
@@ -79,7 +79,7 @@ export function useTouchSwipe({ enabled = true, allowMouse = false, allowButtons
     blockClickUntil.current = Date.now() + 350;
     const dx = event.clientX - drag.x;
     const threshold = Math.min(80, Math.max(30, event.currentTarget.clientWidth * .12));
-    if (event.type === 'pointerup' && Math.abs(dx) >= threshold) onStep(dx < 0 ? 1 : -1);
+    if (event.type === 'pointerup' && Math.abs(dx) >= threshold) onStep(dx < 0 ? 1 : -1, event.pointerType);
   }
 
   function onClickCapture(event: MouseEvent<HTMLElement>) {

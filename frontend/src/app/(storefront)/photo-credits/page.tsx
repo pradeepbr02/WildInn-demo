@@ -50,6 +50,27 @@ export default async function Page() {
         The white tiger photo in the Explore the Wild tile was supplied as a design asset.
       </p>
       <p>
+        An earlier conservation carousel showed a tigress in Kabini, photographed by Kandukuru
+        Nagarjun, and a wild Bengal tiger in Ranthambore, photographed by Joe deSousa (Mustang Joe).
+        Both photographs were resized and converted to WebP. Their framing adapts to the screen.{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Tiger_tank_female_walks_on_the_track_(50850348426).jpg">Kabini photograph</a>{' '}
+        (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>) ·{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Wild_Bengal_Tiger,_Ranthambore_National_Park,_India_(54340174358).jpg">Ranthambore photograph</a>{' '}
+        (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).
+      </p>
+      <p>
+        The store’s stripe pattern was traced and simplified from a tiger flank photographed in
+        Karnataka by Paul Mannix.{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Bengal_tiger_walking,_Karnataka,_India_(464048079).jpg">Original photograph</a>{' '}
+        (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).
+      </p>
+      <p>
+        An earlier store hero used a studio photograph by Artem Podrez, resized to WebP and framed
+        for desktop and mobile.{' '}
+        <a href="https://www.pexels.com/photo/fashion-man-person-couple-6786894/">Original photo</a>{' '}
+        (<a href="https://www.pexels.com/license/">Pexels License</a>).
+      </p>
+      <p>
         The planting photo on the Our Purpose page is by Helena Lopes.{' '}
         <a href="https://www.pexels.com/photo/person-with-gloves-planting-plant-in-soil-27176069/">
           Original photo
@@ -59,7 +80,8 @@ export default async function Page() {
       <p>
         The Wildinn Store hut, its forest backdrop, and the Try The Look safari backdrop
         were created with ImageGen. The shirts inside the hut and the Try The Look model
-        previews use the reference shirt photos.
+        previews use the reference shirt photos. The conservation carousel combines those
+        model previews with forest backdrops from the store.
       </p>
       <p>
         The Field Essentials clearing and branch were created with ImageGen. The hanging shirt

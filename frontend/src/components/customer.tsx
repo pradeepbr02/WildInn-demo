@@ -238,7 +238,7 @@ export function Account() {
       <div className="auth-story">
         <div className="eyebrow">Wildlife Shop</div>
         <h1>
-          Your Wild Inn <em>account.</em>
+          Your Wildinn <em>account.</em>
         </h1>
         <p>Manage your delivery addresses and follow your orders from the shop.</p>
       </div>
@@ -285,7 +285,7 @@ export function Account() {
             <h2>{mode === 'login' ? 'Welcome back.' : 'Hello, new friend.'}</h2>
             <p>
               {mode === 'login'
-                ? 'Sign in to your Wild Inn account.'
+                ? 'Sign in to your Wildinn account.'
                 : 'Create an account to save your bag and delivery details.'}
             </p>
             {error && (

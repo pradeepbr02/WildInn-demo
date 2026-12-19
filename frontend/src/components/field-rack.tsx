@@ -18,7 +18,7 @@ type RackPiece = { slug: string; name: string; art: string } & (
 
 const garments = [
   { slug: 'glide-full-sleeve', art: 'glide', name: 'Glide Full Sleeve' },
-  { slug: 'tiger-trails-tee', art: 'tiger-trails', name: 'Tiger Trails Tee' },
+  { slug: 'tiger-trails-tee', art: 'tiger-trails-wild-inn', name: 'Tiger Trails Tee' },
   { slug: 'each-one-counts-polo', art: 'each-one-counts', name: 'Each One Counts Polo' },
 ];
 
@@ -92,6 +92,9 @@ export function FieldRack({
   const active = pieces[current];
   const hovered = pieces.findIndex(({ slug }) => slug === previewed);
   const presented = hovered < 0 ? Math.floor((store ? pieces.length : shirts.length) / 2) : hovered;
+  const featured = store ? pieces[presented] : undefined;
+  const featuredVariants = featured?.kind === 'shirt' ? featured.product?.variants : undefined;
+  const featuredPrice = featuredVariants?.find(variant => variant.inStock) ?? featuredVariants?.[0];
   const backPhoto = active?.kind === 'shirt' && active.slug === 'each-one-counts-polo' ? active.product?.images[1] : undefined;
   const views: RackView[] = backPhoto ? ['Front', 'Side', 'Back'] : ['Front', 'Side'];
   const spotlight = store && hovered !== -1 && !selected;
@@ -106,9 +109,10 @@ export function FieldRack({
     enabled: count > 1,
     allowMouse: true,
     allowButtons: true,
-    onStep: direction => {
-      touchFocused.current = undefined;
-      setPreviewed(pieces[(presented + direction + count) % count]?.slug);
+    onStep: (direction, pointerType) => {
+      const next = pieces[(presented + direction + count) % count]?.slug;
+      touchFocused.current = store && pointerType === 'touch' ? next : undefined;
+      setPreviewed(next);
     },
   });
 
@@ -163,7 +167,7 @@ export function FieldRack({
         onPointerLeave={event => {
           if (event.pointerType === 'mouse') {
             mouseDragEnded.current = false;
-            setPreviewed(undefined);
+            if (!store) setPreviewed(undefined);
           }
         }}
         {...rackSwipe}>
@@ -190,7 +194,7 @@ export function FieldRack({
                 onPointerEnter={event => previewWithMouse(event, slug)}
                 onPointerMove={event => previewWithMouse(event, slug)}
                 onFocus={() => setPreviewed(slug)}
-                onBlur={() => setPreviewed(undefined)}
+                onBlur={() => { if (!store) setPreviewed(undefined); }}
                 onPointerDown={event => {
                   if (!event.isPrimary) return;
                   window.clearTimeout(tapFallback.current);
@@ -217,7 +221,9 @@ export function FieldRack({
                   if (count < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
                   event.preventDefault();
                   const direction = event.key === 'ArrowRight' ? 1 : -1;
-                  slots?.querySelectorAll<HTMLButtonElement>('[data-rack-piece]')[(index + direction + count) % count]?.focus();
+                  const next = (index + direction + count) % count;
+                  const button = slots?.querySelectorAll<HTMLButtonElement>('[data-rack-piece]')[next];
+                  button?.focus();
                 }}
                 onClick={event => {
                   const tap = touchTap.current;
@@ -234,23 +240,36 @@ export function FieldRack({
                   '--rack-sheen-delay': `${350 + index * 95}ms`,
                 } as CSSProperties}>
                   {kind !== 'keychains' && <LoadingImage src={rackImage(art)} className={styles.front}
-                    alt="" loading="lazy" decoding="async" draggable={false} pendingIndicator={false} />}
+                    alt="" loading={store ? 'eager' : 'lazy'} decoding="async" draggable={false} pendingIndicator={false} />}
                   <LoadingImage src={rackImage(art, 'side')} className={kind === 'keychains' ? styles.profile : styles.side}
                     alt="" loading="lazy" decoding="async" draggable={false} pendingIndicator={false} />
                 </span>
-                <span className={styles.label}>
+                <span className={store ? 'sr-only' : styles.label}>
                   <span>{name}</span>
                   <small id={`${gestureHint}-${slug}`}>{kind === 'shirt' ? price ? money(price.pricePaise) : 'View shirt' : 'Concept'}</small>
-                  <ArrowUpRight aria-hidden="true" size={15} />
+                  {!store && <ArrowUpRight aria-hidden="true" size={15} />}
                 </span>
               </button>
             );
           })}
         </div>
       </div>
+      {featured && (
+        <div className={styles.rackSelection}>
+          <div aria-live="polite" aria-atomic="true">
+            <strong>{featured.name}</strong>
+            {featuredPrice && <span>{money(featuredPrice.pricePaise)}</span>}
+          </div>
+          <button type="button" aria-haspopup="dialog" aria-label={`View details for ${featured.name}`} onClick={() => show(featured.slug)}>
+            View details <ArrowUpRight aria-hidden="true" size={16} />
+          </button>
+        </div>
+      )}
       <p id={gestureHint} className={store ? styles.rackHint : 'sr-only'}>
-        <span className={styles.mouseHint}>Hover to turn a shirt. Click to see details.</span>
-        <span className={styles.touchHint}>Swipe or tap to turn a shirt. Tap again for details.</span>
+        <span className={styles.mouseHint}>{store ? 'Drag along the rail or hover over a shirt.' : 'Hover to turn a shirt. Click to see details.'}</span>
+        <span className={styles.touchHint}>{store
+          ? 'Swipe or tap to focus a shirt. Tap the focused shirt for details.'
+          : 'Swipe or tap to turn a shirt. Tap again for details.'}</span>
       </p>
       <StoreDialog open={Boolean(active)} close={() => select(undefined)} title={rackTitle}
         className={`${styles.dialog} ${store ? styles.storeDialog : ''}`}>

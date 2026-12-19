@@ -11,7 +11,7 @@ export function About() {
           <em>Give it room to grow.</em>
         </h1>
         <p className="intro">
-          WILD INN is for the places we carry with us, and the future we grow together.
+          Wildinn is for the places we carry with us, and the future we grow together.
         </p>
       </header>
       <div className="info-card brand-story-card">

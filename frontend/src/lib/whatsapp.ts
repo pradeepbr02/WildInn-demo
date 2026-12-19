@@ -8,13 +8,13 @@ export function whatsappOrderUrl(number: string | undefined, items: CartItem[]) 
   });
   const message = lines.length
     ? [
-        'Hi WILD INN! I’d like to request an order for:',
+        'Hi Wildinn! I’d like to request an order for:',
         '',
         ...lines,
         '',
         'Please confirm availability and the total.',
       ].join('\n')
-    : 'Hi WILD INN! I’d like to place an order. Could you help me choose my packs?';
+    : 'Hi Wildinn! I’d like to place an order. Could you help me choose my packs?';
   const url = new URL(`https://wa.me/${number}`);
   url.searchParams.set('text', message);
   return url.href;

@@ -69,6 +69,57 @@
   gap: 30px;
 }
 
+.reference-store.ri-home-page .ri-footer-campaign {
+  --footer-background: #17231c;
+  --footer-ink: #fff6e5;
+  --footer-muted: #d3d7c8;
+  --footer-border: #4c6052;
+  background: var(--footer-background);
+  padding: clamp(40px, 6vw, 90px) var(--store-gutter) 28px;
+}
+.ri-footer-campaign .ri-footer-grid {
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+}
+.ri-footer-campaign .ri-footer-grid h2 { font: 400 clamp(1.9rem, 3.2vw, 3.2rem)/1 var(--safari-serif); }
+.ri-footer-campaign .ri-footer-grid h3 { margin-bottom: 16px; }
+.reference-store.ri-home-page .ri-footer-campaign :is(h2, h3) { color: var(--footer-ink); }
+.ri-footer-campaign .ri-footer-bottom {
+  border-top: 1px solid var(--footer-border);
+  padding-top: 20px;
+}
+.ri-footer-campaign a:focus-visible { outline: 2px solid var(--footer-ink); outline-offset: 4px; }
+.ri-footer-newsletter { display: grid; gap: 8px; }
+.ri-footer-newsletter label { color: var(--footer-ink); font-size: .86rem; font-weight: 600; }
+.ri-footer-newsletter > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ri-footer-newsletter input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--footer-border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--footer-ink);
+  font-size: 1rem;
+}
+.ri-footer-newsletter input::placeholder { color: var(--footer-muted); }
+.ri-footer-newsletter button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 5px;
+  background: var(--footer-ink);
+  color: var(--footer-background);
+  font-size: .85rem;
+  font-weight: 650;
+}
+.ri-footer-newsletter button:disabled { opacity: .65; }
+.ri-footer-newsletter :is(input, button):focus-visible { outline: 2px solid var(--footer-ink); outline-offset: 2px; }
+.ri-footer-newsletter small { min-height: 1.25em; }
+
 @media (max-width: 1100px) {
   .ri-footer-grid {
     gap: 50px;
@@ -103,4 +154,6 @@
   .ri-footer-grid .ri-footer-invite {
     margin-top: 22px;
   }
+  .ri-footer-campaign .ri-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+  .ri-footer-campaign .ri-footer-grid > :is(:first-child, :last-child) { grid-column: 1 / -1; }
 }

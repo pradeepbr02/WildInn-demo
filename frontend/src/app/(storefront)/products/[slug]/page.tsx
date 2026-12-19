@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(
     product.name,
     product.description ||
-      `Explore ${product.name} from the Wild Inn wildlife souvenir collection.`,
+      `Explore ${product.name} from the Wildinn wildlife souvenir collection.`,
     productPath(product.slug),
     product.images[0],
   );
@@ -44,7 +44,7 @@ export default async function Page({ params }: Props) {
             description: product.description || undefined,
             image: product.images.map(absoluteUrl),
             category: category?.name,
-            brand: { '@type': 'Brand', name: 'Wild Inn' },
+            brand: { '@type': 'Brand', name: 'Wildinn' },
           },
         ]}
       />

@@ -12,7 +12,7 @@ import {
   isProductFollowUp,
   matchAssistantProducts,
 } from '@/lib/assistant-catalog';
-import { mediaPath } from '@/lib/media';
+import { brandImage } from '@/lib/media';
 import { whatsappOrderUrl } from '@/lib/whatsapp';
 import { useStore } from './store-provider';
 
@@ -257,7 +257,7 @@ function ChatWidget({ whatsappNumber }: { whatsappNumber?: string }) {
           }}
         >
           <header className="assistant-header">
-            <img src={mediaPath('brand')} className="assistant-brand" alt="" />
+            <img src={brandImage} className="assistant-brand" alt="" />
             <h2 id="assistant-title">
               <span>How can I help you?</span>
             </h2>
@@ -273,7 +273,7 @@ function ChatWidget({ whatsappNumber }: { whatsappNumber?: string }) {
             tabIndex={0}
           >
             <p className="assistant-message">
-              Ask me about products, shipping, WILD INN, or an order.
+              Ask me about products, shipping, Wildinn, or an order.
             </p>
             {entries.map((entry, i) => (
               <div key={i} className={`assistant-message ${entry.author}`}>
@@ -348,7 +348,7 @@ function ChatWidget({ whatsappNumber }: { whatsappNumber?: string }) {
         className="assistant-launcher"
         ref={launcher}
         type="button"
-        aria-label={open ? 'Close chat' : 'Open WILD INN assistant'}
+        aria-label={open ? 'Close chat' : 'Open Wildinn assistant'}
         aria-expanded={open}
         aria-controls={open ? 'store-assistant-panel' : undefined}
         onClick={() => (open ? close() : setOpen(true))}
@@ -356,7 +356,7 @@ function ChatWidget({ whatsappNumber }: { whatsappNumber?: string }) {
         {open ? (
           <X size={22} aria-hidden="true" />
         ) : (
-          <img src={mediaPath('brand')} className="assistant-brand" alt="" />
+          <img src={brandImage} className="assistant-brand" alt="" />
         )}
       </button>
     </div>

@@ -22,10 +22,17 @@ import { BagPreview } from './bag-preview';
 import { StoreAssistant } from './store-assistant';
 import { StoreDialog } from './store-dialog';
 import { StoreBackdrop } from './store-hero-atmosphere';
+import { StoreBenefitsMarquee } from './store-marquee';
+import { brandImage } from '@/lib/media';
 
 const announcements = [
   { label: 'Free delivery on orders of ₹999+', href: '/faq' },
   { label: 'A pack of seeds with every purchase', href: '/store/about' },
+];
+
+const apparelCollections = [
+  { label: 'Men', href: '/shop?collection=men' },
+  { label: 'Women', href: '/shop?collection=women' },
 ];
 
 export function Brand({ light = false, store = false }: {
@@ -35,14 +42,14 @@ export function Brand({ light = false, store = false }: {
 }) {
   return (
     <Link
-      href="/"
+      href={store ? '/store' : '/'}
       className={`brand ri-brand ${light ? 'ri-brand-light' : ''}`}
-      aria-label={store ? 'Wild Inn Store home' : 'WILD INN home'}
+      aria-label={store ? 'Wildinn Store home' : 'WILD INN home'}
     >
-      <img src="/media/brand" alt="" />
+      <img src={brandImage} alt="" />
       {store ? (
         <span className="ri-brand-lockup">
-          <span>Wild Inn</span>
+          <span>Wildinn</span>
           <span className="ri-brand-section">Store</span>
         </span>
       ) : (
@@ -62,6 +69,7 @@ export function Shell({
 }) {
   const { categories, products, customer, visitorSignedOut } = useStore();
   const path = usePathname();
+  const shopHome = path === '/store';
   const router = useRouter();
   const [panel, setPanel] = useState<'menu' | 'search' | null>(null);
   const [search, setSearch] = useState('');
@@ -82,19 +90,21 @@ export function Shell({
   if (path === '/admin' || path.startsWith('/admin/')) return <>{children}</>;
   return (
     <div
-      className={`reference-store ${path === '/store' ? 'ri-home-page' : ''} ${scrolled ? 'ri-scrolled' : ''}`}
+      className={`reference-store ${shopHome ? 'ri-home-page' : ''} ${scrolled ? 'ri-scrolled' : ''}`}
     >
       <StoreBackdrop />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="ri-announcement">
-        <div>
-          {announcements.map(({ label, href }) => (
-            <Link href={href} key={href}>{label}</Link>
-          ))}
+      {shopHome ? <StoreBenefitsMarquee /> : (
+        <div className="ri-announcement">
+          <div>
+            {announcements.map(({ label, href }) => (
+              <Link href={href} key={href}>{label}</Link>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       <header className="ri-header">
         <div className="ri-header-inner">
           <div className="ri-mobile-tools">
@@ -116,9 +126,15 @@ export function Shell({
             </Link>
             <div className="ri-nav-collection">
               <Link href="/shop" aria-current={path === '/shop' ? 'page' : undefined}>
-                Products
+                {shopHome ? 'Collections' : 'Products'}
               </Link>
               <div className="ri-nav-dropdown">
+                {apparelCollections.map(({ label, href }) => (
+                  <Link href={href} key={href}>
+                    {label}
+                    <ChevronRight size={15} />
+                  </Link>
+                ))}
                 {categories.map((c) => (
                   <Link href={`/shop?category=${c.slug}`} key={c.id}>
                     {c.name}
@@ -127,8 +143,8 @@ export function Shell({
                 ))}
               </div>
             </div>
-            <Link href="/store/about" aria-current={path === '/store/about' ? 'page' : undefined}>
-              About
+            <Link href={shopHome ? '#explore-the-wild' : '/store/about'} aria-current={path === '/store/about' ? 'page' : undefined}>
+              {shopHome ? 'Our impact' : 'About'}
             </Link>
             {!storeOnly && <a href="/safari">Safaris</a>}
           </nav>
@@ -160,12 +176,17 @@ export function Shell({
           </Link>
           <details className="ri-menu-collection">
             <summary>
-              Products <ChevronDown size={20} />
+              {shopHome ? 'Collections' : 'Products'} <ChevronDown size={20} />
             </summary>
             <div>
               <Link href="/shop" onClick={() => setPanel(null)}>
                 Shop all <ChevronRight size={17} />
               </Link>
+              {apparelCollections.map(({ label, href }) => (
+                <Link href={href} onClick={() => setPanel(null)} key={href}>
+                  {label} <ChevronRight size={17} />
+                </Link>
+              ))}
               {categories.map((c) => (
                 <Link href={`/shop?category=${c.slug}`} onClick={() => setPanel(null)} key={c.id}>
                   {c.name}
@@ -272,7 +293,7 @@ export function Shell({
           </div>
         </section>
       )}
-      <StoreFooter />
+      <StoreFooter shopHome={shopHome} />
       <StoreAssistant whatsappNumber={whatsappNumber} />
     </div>
   );

@@ -28,6 +28,7 @@ const rules: [RegExp, string[]][] = [
   [/^orders$/, ['GET']],
   [/^orders\/[a-f0-9-]{36}$/, ['GET']],
   [/^assistant\/chat$/, ['POST']],
+  [/^newsletter\/subscribe$/, ['POST']],
 ];
 export function allowedGatewayRoute(path: string, method: string) {
   return rules.some(([pattern, methods]) => pattern.test(path) && methods.includes(method));

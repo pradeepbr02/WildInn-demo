@@ -29,7 +29,7 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
   const publicRoute =
     /^(categories|products)(\/|$)/.test(path) ||
     sessionRoute ||
-    ['auth/register', 'auth/phone/send', 'assistant/chat'].includes(path);
+    ['auth/register', 'auth/phone/send', 'assistant/chat', 'newsletter/subscribe'].includes(path);
   if (!publicRoute && !token) return error(401, 'UNAUTHENTICATED', 'Please sign in to continue.');
   const upstream = new URL(`/api/v1/${segments.map(encodeURIComponent).join('/')}`, backend);
   upstream.search = request.nextUrl.search;

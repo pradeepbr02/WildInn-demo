@@ -1,8 +1,8 @@
 .store-assistant {
   position: fixed;
   z-index: 40;
-  inset-inline-end: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
+  inset-inline-end: max(22px, calc(env(safe-area-inset-right, 0px) + 14px));
+  bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   display: grid;
   justify-items: end;
   gap: 10px;

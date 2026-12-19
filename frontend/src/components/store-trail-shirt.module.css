@@ -1,0 +1,149 @@
+.section {
+  --trail-line: color-mix(in srgb, var(--ri-muted) 66%, #978161);
+  padding: clamp(38px, 6vw, 82px) var(--store-gutter);
+  border-block: 1px solid var(--ri-line);
+  color: var(--ri-ink);
+  background: var(--store-editorial, var(--store-night-gradient));
+}
+
+.intro { text-align: center; }
+.intro h2 {
+  margin: 0;
+  font: 400 clamp(2.55rem, 5.4vw, 5.25rem)/.98 var(--safari-serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.intro p {
+  margin: 12px 0 0;
+  color: var(--ri-muted);
+  font-size: .85rem;
+  font-weight: 620;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(158px, 1fr) minmax(0, 2fr) minmax(158px, 1fr);
+  grid-template-areas: 'fabric shirt uv' 'sweat shirt dry';
+  gap: 8px clamp(10px, 3vw, 48px);
+  align-items: center;
+  max-width: 1040px;
+  margin: clamp(18px, 4vw, 43px) auto 0;
+}
+.viewer {
+  grid-area: shirt;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(322px, 38vw, 510px);
+  isolation: isolate;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 28px;
+}
+.viewer[data-dragging='true'] { cursor: grabbing; }
+.viewer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--ri-ink) 10%, transparent), transparent 66%),
+    radial-gradient(ellipse 40% 6% at 50% 93%, #07080538, transparent 100%);
+  content: '';
+  pointer-events: none;
+}
+.viewer > img {
+  position: absolute;
+  inset: 8% 6% 10%;
+  width: 88%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px #08090648);
+  pointer-events: none;
+}
+.scene, .scene > div, .scene canvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene { position: absolute; inset: 0; }
+.scene canvas { display: block; }
+.leaders {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.leaders path { fill: none; stroke: var(--trail-line); stroke-width: 1; }
+.leaders circle { fill: #fff4cc; stroke: #493b24; stroke-width: 1; }
+
+.callout {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  max-width: 232px;
+  padding: clamp(12px, 1.65vw, 21px);
+  border: 1px solid var(--ri-line);
+  border-radius: 10px;
+  background: var(--store-surface);
+}
+.callout[data-point='1'] { grid-area: fabric; }
+.callout[data-point='2'] { grid-area: uv; }
+.callout[data-point='3'] { grid-area: sweat; }
+.callout[data-point='4'] { grid-area: dry; }
+.callout:is([data-point='1'], [data-point='3']) { justify-self: end; }
+.callout svg { display: block; margin: 0 0 9px; color: var(--ri-muted); }
+.callout h3 { margin: 0; font-size: clamp(.87rem, 1.28vw, 1.1rem); line-height: 1.2; }
+.callout p { margin: 5px 0 0; color: var(--ri-muted); font-size: .875rem; line-height: 1.45; }
+
+.actions { display: grid; justify-items: center; gap: 17px; text-align: center; }
+.actions p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: var(--ri-muted);
+  font-size: .8125rem;
+}
+.swipeHint { display: none; }
+.actions .shopButton {
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: 6px;
+  background: var(--store-action, #fff);
+  color: var(--store-action-ink, #171717);
+  font-family: var(--safari-sans);
+}
+:is(.viewer, .actions .shopButton):focus-visible {
+  outline: 2px solid var(--ri-ink);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .actions .shopButton:hover { opacity: .86; }
+}
+@media (pointer: coarse) {
+  .dragHint { display: none; }
+  .swipeHint { display: inline; }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'fabric uv' 'shirt shirt' 'sweat dry';
+    gap: 8px 10px;
+    max-width: 510px;
+    align-items: stretch;
+  }
+  .viewer { height: clamp(255px, 77vw, 400px); }
+  .callout { width: 100%; max-width: none; }
+  .callout svg { width: 16px; height: 16px; margin-bottom: 6px; }
+  .callout p { font-size: .76rem; line-height: 1.35; }
+  .actions { margin-top: 13px; }
+}

@@ -30,8 +30,12 @@ export type Product = {
 };
 
 const shirtCategories = new Set(['tshirts', 'regular-tshirt', 'full-sleeve']);
+export function isShirtCategory(category: string) {
+  return shirtCategories.has(category);
+}
+
 export function hasShirtPhoto(product: Product) {
-  return shirtCategories.has(product.category) && Boolean(product.images[0]);
+  return isShirtCategory(product.category) && Boolean(product.images[0]);
 }
 
 export type Customer = {

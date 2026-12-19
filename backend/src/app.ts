@@ -13,6 +13,7 @@ import { addressRouter } from './modules/addresses/routes.js';
 import { createCheckoutRouter } from './modules/checkout/routes.js';
 import { orderRouter } from './modules/checkout/order-routes.js';
 import { mediaRouter } from './modules/media/routes.js';
+import { newsletterRouter } from './modules/newsletter/routes.js';
 import { adminRouter } from './modules/admin/routes.js';
 import { createAdminUploadRouter } from './modules/admin/uploads.js';
 import { createAssistantRouter } from './modules/assistant/routes.js';
@@ -107,6 +108,7 @@ export function createApp(options: {
   app.use(express.json({ limit: '32kb' }));
   app.use('/api/v1/admin', adminRouter);
   app.use('/api/v1', catalogRouter);
+  app.use('/api/v1', newsletterRouter);
   app.use('/api/v1', createIdentityRouter(options.checkoutEnabled ?? true));
   app.use('/api/v1/cart', cartRouter);
   app.use('/api/v1/addresses', addressRouter);

@@ -25,15 +25,6 @@ const contours = peaks.flatMap(({ x, y, rings, spacing, squash }, peak) =>
   }),
 );
 
-const leaves = Array.from({ length: 11 }, (_, index) => {
-  const t = index / 11;
-  const x = 6 + 43 * t * t;
-  const y = -22 - 117 * t;
-  const length = 45 * (1 - t) + 8;
-  return `M${x} ${y}q${-length * .38} ${-length * .51} ${-length} ${-length * .61}q${length * .15} ${length * .63} ${length} ${length * .61}
-    q${length * .65} ${-length * .26} ${length} ${-length * .12}q${-length * .4} ${length * .27} ${-length} ${length * .12}Z`;
-});
-
 function ContourPaths() {
   return contours.map(({ path, index }) => (
     <path key={path} d={path} fill="none" stroke="currentColor" strokeWidth="1"
@@ -41,14 +32,24 @@ function ContourPaths() {
   ));
 }
 
-function StoreFerns({ className }: { className: string }) {
+const fronds = Array.from({ length: 11 }, (_, index) => {
+  const progress = index / 11;
+  const size = 45 * (1 - progress) + 8;
+  return `M${6 + 43 * progress ** 2} ${-22 - 117 * progress}
+    q${-.38 * size} ${-.51 * size} ${-size} ${-.61 * size}
+    q${.15 * size} ${.63 * size} ${size} ${.61 * size}
+    q${.65 * size} ${-.26 * size} ${size} ${-.12 * size}
+    q${-.4 * size} ${.27 * size} ${-size} ${.12 * size}Z`;
+});
+
+function Ferns({ className }: { className: string }) {
   const fernId = useId();
   return (
     <svg className={className} viewBox="0 0 1000 650" preserveAspectRatio="xMidYMax slice">
       <defs>
         <g id={fernId}>
           <path d="M0 0Q4-80 52-150" fill="none" stroke="currentColor" strokeWidth="3" />
-          {leaves.map(path => <path key={path} d={path} fill="currentColor" />)}
+          {fronds.map(path => <path key={path} d={path} fill="currentColor" />)}
         </g>
       </defs>
       <use href={`#${fernId}`} transform="translate(16 659) rotate(7)" />
@@ -64,7 +65,6 @@ export function StoreBackdrop() {
         <ContourPaths />
       </svg>
       <div className={styles.ambientMist} />
-      <StoreFerns className={styles.backdropFerns} />
     </div>
   );
 }
@@ -147,7 +147,7 @@ export function StoreHeroAtmosphere({
       <svg className={`${styles.map} ${styles.litMap}`} viewBox="0 0 1000 650" preserveAspectRatio="none">
         <use href={`#${contourId}`} />
       </svg>
-      <StoreFerns className={styles.ferns} />
+      <Ferns className={styles.ferns} />
     </div>
   );
 }

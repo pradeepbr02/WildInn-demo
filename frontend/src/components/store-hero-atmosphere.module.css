@@ -4,13 +4,13 @@
 :is(.atmosphere, .storeBackdrop) {
   --contour: #b1b3a3;
   --mist-color: #c7cebf;
-  --fern-color: #090a09;
   pointer-events: none;
 }
 .atmosphere {
   --torch-color: #ffecbe35;
   --torch-shade: #0008;
   --mist-strength: .15;
+  --fern-color: #090a09;
   --fern-strength: .52;
   --beam-width: 150px;
   --beam-height: 210px;
@@ -30,12 +30,11 @@
   overflow: hidden;
   background: var(--store-editorial, var(--store-night-gradient));
 }
-.storeBackdrop .map { opacity: .10; }
+.storeBackdrop .map { opacity: .05; }
 .ambientMist {
   background: radial-gradient(ellipse 57% 34% at 79% 68%, color-mix(in srgb, var(--mist-color) 10%, transparent), transparent 100%),
     radial-gradient(ellipse 44% 28% at 16% 28%, color-mix(in srgb, var(--mist-color) 5%, transparent), transparent 95%);
 }
-.backdropFerns { color: var(--fern-color); opacity: .23; }
 
 /* Contour map and falloff */
 .map { color: var(--contour); opacity: .15; }
@@ -49,6 +48,7 @@
 }
 .far { --depth: 10px; }
 .near { --depth: 26px; opacity: .8; }
+.ferns { --depth: -42px; color: var(--fern-color); opacity: var(--fern-strength); }
 .mist {
   position: absolute;
   inset: -10%;
@@ -65,7 +65,6 @@
   animation-direction: alternate-reverse;
 }
 .atmosphere[data-in-view] .mist { animation-play-state: running; }
-.ferns { --depth: -42px; color: var(--fern-color); opacity: var(--fern-strength); }
 @keyframes drift {
   from { transform: translate3d(-4%, 0, 0); }
   to { transform: translate3d(6%, 2%, 0); }
@@ -90,14 +89,13 @@
 :global(html:not([data-store-theme='dark'])) :is(.atmosphere, .storeBackdrop) {
   --contour: #6d5540;
   --mist-color: #fffaf1;
-  --fern-color: #4b3826;
 }
 :global(html:not([data-store-theme='dark'])) .atmosphere {
+  --fern-color: #4b3826;
   --fern-strength: .12;
   --torch-color: #fff8e987;
   --torch-shade: #35291a19;
 }
-:global(html:not([data-store-theme='dark'])) .backdropFerns { opacity: .09; }
 :global(html:not([data-store-theme='dark'])) .vignette {
   background: radial-gradient(ellipse at 63% 44%, transparent 43%, #765b381c 108%);
 }
@@ -109,7 +107,7 @@
     --mist-strength: .10;
   }
   .map:not(.litMap) { mask-image: linear-gradient(transparent 18%, #000 54%); }
-  .storeBackdrop .map { opacity: .08; }
+  .storeBackdrop .map { opacity: .05; }
   .ferns { opacity: calc(var(--fern-strength) * .55); }
 }
 @media (prefers-reduced-motion: reduce) {

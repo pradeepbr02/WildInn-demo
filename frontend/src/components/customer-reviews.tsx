@@ -128,7 +128,7 @@ export function CustomerReviews() {
               </div>
             </>
           ) : (
-            <p>Feedback from the WILD INN community.</p>
+            <p>Feedback from the Wildinn community.</p>
           )}
         </div>
         <div className="customer-reviews-content">

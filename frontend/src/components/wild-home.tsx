@@ -1,79 +1,149 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Headphones, PackageCheck, Plus, Sprout, Truck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { featuredShopProducts } from '@/lib/shop-catalog';
 import type { Product } from '@/lib/types';
 import { LoadingImage } from '@/shared/loading-image';
 import { useStore } from './store-provider';
 import { CatalogError } from './catalog';
 import { ProductCard } from './product-card';
-import { ProductReviewWheel } from './conservation-reveal';
-import { FieldRack, fieldRackProducts } from './field-rack';
 import { ScrollRevealSection, useScrollReveal } from './scroll-reveal-section';
-import { StoreHeroAtmosphere } from './store-hero-atmosphere';
 import { storeFaqs } from './info';
+import { StoreApparelCompare, StoreFeaturedProduct } from './store-apparel-showcase';
+import { StoreTigerStory } from './store-tiger-story';
+import { StoreTrailShirt } from './store-trail-shirt';
+import { StoreCauseMarquee } from './store-marquee';
 import styles from './store-home.module.css';
 
 const shopCategories = [
-  { slug: 'tshirts', label: 'T-shirts', product: 'tiger-trails-tee', art: '/field-rack/tiger-trails-front.webp' },
+  { slug: 'tshirts', label: 'T-shirts', product: 'each-one-counts-polo', art: '/store-hero/each-one-counts-polo.webp' },
   { slug: 'fridge-magnets', label: 'Magnets', product: 'tiger-country-magnet', art: '/souvenirs/tiger-country-magnet.webp' },
   { slug: 'key-chains', label: 'Keychains', product: 'forest-trail-keychain', art: '/souvenirs/forest-trail-keychain.webp' },
   { slug: 'caps', label: 'Caps', product: 'wild-at-heart-cap', art: '/souvenirs/wild-at-heart-cap.webp' },
   { slug: 'water-bottles', label: 'Bottles', product: 'evergreen-trail-bottle', art: '/souvenirs/evergreen-trail-bottle.webp' },
 ];
 
-const shopServices = [
-  { icon: Truck, title: 'Free shipping', detail: 'On orders of ₹999+', href: '/faq#delivery-and-returns' },
-  { icon: Sprout, title: 'Seeds with every order', detail: 'One pack per fulfilled order', href: '/store/about' },
-  { icon: PackageCheck, title: 'Order tracking', detail: 'View orders in your account', href: '/orders' },
-  { icon: Headphones, title: 'Shopping help', detail: 'Shipping, sizing and more', href: '/faq' },
-];
+function StoreHero() {
+  return (
+    <section className={styles.campaign} aria-labelledby="store-hero-title">
+      <picture className={styles.campaignPicture}>
+        <source media="(max-width: 600px)" srcSet="/store-hero/tiger-portrait-640.webp" />
+        <img
+          className={styles.campaignImage}
+          src="/store-hero/tiger-portrait.webp"
+          alt=""
+          width={760}
+          height={504}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+      <div className={styles.campaignCopy}>
+        <p className={styles.campaignEyebrow}>Wildinn Store</p>
+        <h1 id="store-hero-title">Wear a little <em>wild.</em></h1>
+        <p className={styles.campaignLead}>Wildlife-inspired clothing and keepsakes that help protect the wild.</p>
+        <div className={styles.campaignActions}>
+          <Link href="/shop" prefetch={false} className={styles.campaignAction}>
+            Shop the collection <ArrowUpRight size={19} aria-hidden="true" />
+          </Link>
+          <Link href="#explore-the-wild" className={styles.campaignImpact}>
+            Our impact <ArrowDown size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function shopCutout(product: Product) {
+  if (product.category === 'tshirts') {
+    return product.slug === 'tiger-trails-tee' ? '/store-hero/tiger-trails-tee.webp' : undefined;
+  }
   return shopCategories.find(category => category.product === product.slug && category.slug === product.category)?.art;
 }
 
 export function WildHome() {
-  const { products, categories, catalogError } = useStore();
-  const hero = useRef<HTMLElement>(null);
-  const [activeGarment, setActiveGarment] = useState<HTMLElement | null>(null);
+  const { products, categories, catalogError, catalogPending } = useStore();
+  const featuredRail = useRef<HTMLDivElement>(null);
+  const [railEdges, setRailEdges] = useState({ start: true, end: true });
+  const categoryCards = useRef<HTMLUListElement>(null);
+  const categoryReveal = useScrollReveal(categoryCards);
   const seedBanner = useRef<HTMLElement>(null);
   const seedReveal = useScrollReveal(seedBanner);
   const picks = featuredShopProducts(products.filter(product =>
     shopCategories.some(category => category.slug === product.category),
   ));
+  const trailTee = products.find(product => product.slug === 'tiger-trails-tee');
+  const featuredPolo = products.find(product => product.slug === 'each-one-counts-polo');
+
+  useEffect(() => {
+    const rail = featuredRail.current;
+    if (!rail) return;
+    updateRailEdges(rail);
+    const observer = new ResizeObserver(() => updateRailEdges(rail));
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [picks.length]);
+
+  function updateRailEdges(rail: HTMLDivElement) {
+    const start = rail.scrollLeft < 2;
+    const end = rail.scrollWidth - rail.clientWidth - rail.scrollLeft < 2;
+    setRailEdges(previous => previous.start === start && previous.end === end ? previous : { start, end });
+  }
+
+  function stepRail(direction: number) {
+    const rail = featuredRail.current;
+    const card = rail?.firstElementChild;
+    if (!rail || !card) return;
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reduce ? 'instant' : 'smooth' });
+  }
+
   return (
     <>
-      <section ref={hero} className={styles.hero} aria-labelledby="shop-cover-title">
-        <StoreHeroAtmosphere heroRef={hero} activeGarment={activeGarment} />
-        <div className={styles.heroCopy}>
-          <h1 id="shop-cover-title">Wear a little <span>wild.</span></h1>
-          <p>Wildlife-inspired tees, polos and layers.</p>
-          <Link href="/shop" className={styles.primary}>Shop the collection <ArrowRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <div className={styles.heroRack}>
-          <FieldRack shirts={fieldRackProducts(products)} presentation="store" onPreviewChange={setActiveGarment} />
-        </div>
-      </section>
+      <StoreHero />
 
-      <ul className={styles.services} aria-label="Shopping information">
-        {shopServices.map(({ icon: Icon, title, detail, href }) => (
-          <li key={title}><Link href={href}>
-            <Icon size={23} aria-hidden="true" />
-            <span><strong>{title}</strong><small>{detail}</small></span>
-          </Link></li>
-        ))}
-      </ul>
+      <ScrollRevealSection className={`${styles.collection} ${styles.forestFeatured}`} id="collection" aria-labelledby="pieces-title">
+        <header className={styles.sectionHeader}>
+          <h2 id="pieces-title">Featured collection</h2>
+          <div className={styles.featuredActions}>
+            <Link href="/shop">View all products <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            {(!railEdges.start || !railEdges.end) && <div className={styles.railControls} role="group" aria-label="Featured collection controls">
+              <button type="button" aria-label="Previous product" disabled={railEdges.start} onClick={() => stepRail(-1)}><ArrowLeft size={18} /></button>
+              <button type="button" aria-label="Next product" disabled={railEdges.end} onClick={() => stepRail(1)}><ArrowRight size={18} /></button>
+            </div>}
+          </div>
+        </header>
+        {catalogPending && <p role="status">Loading products…</p>}
+        <CatalogError />
+        {picks.length > 0 && (
+          <div ref={featuredRail} className={styles.grid} onScroll={event => updateRailEdges(event.currentTarget)}>
+            {picks.map(product => {
+              const image = shopCutout(product);
+              return (
+                <ProductCard key={product.id} product={product} media={{
+                  className: image ? `${styles.featuredStage} ${styles.featuredCutout}` : styles.featuredStage,
+                  image,
+                }} />
+              );
+            })}
+          </div>
+        )}
+      </ScrollRevealSection>
 
-      <ScrollRevealSection id="shop-categories" className={styles.collection} aria-labelledby="shop-categories-title">
+      <StoreCauseMarquee />
+
+      <section id="shop-categories" className={`${styles.collection} ${styles.forestCategories}`} aria-labelledby="shop-categories-title">
         <header className={styles.sectionHeader}>
           <h2 id="shop-categories-title">Shop by category</h2>
+          <Link href="/shop">Browse the store <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </header>
-        <ul className={styles.categories}>
+        <ul ref={categoryCards} className={styles.categories} data-scroll-reveal={categoryReveal}>
           {shopCategories.map(({ slug, label, product, art }) => {
-            const hasCutout = !!catalogError || products.some(item => item.category === slug && item.slug === product);
+            const hasCutout = catalogPending || !!catalogError || products.some(item => item.category === slug && item.slug === product);
             const image = hasCutout ? art : (
               products.find(item => item.category === slug && item.images[0])?.images[0]
               ?? categories.find(category => category.slug === slug)?.image
@@ -90,43 +160,43 @@ export function WildHome() {
             );
           })}
         </ul>
-      </ScrollRevealSection>
+      </section>
 
-      <ScrollRevealSection className={styles.collection} id="collection" aria-labelledby="pieces-title">
-        <header className={styles.sectionHeader}>
-          <h2 id="pieces-title">Featured products</h2>
-          <Link href="/shop">Browse all products <ArrowRight size={16} aria-hidden="true" /></Link>
-        </header>
-        <CatalogError />
-        {picks.length > 0 && (
-          <div className={styles.grid}>
-            {picks.map(product => {
-              const image = shopCutout(product);
-              return (
-                <ProductCard key={product.id} product={product} media={{
-                  className: image ? `${styles.featuredStage} ${styles.featuredCutout}` : styles.featuredStage,
-                  image,
-                }} />
-              );
-            })}
-          </div>
-        )}
-      </ScrollRevealSection>
-
-      <aside ref={seedBanner} data-scroll-reveal={seedReveal} className={styles.seedBanner} id="explore-the-wild" aria-labelledby="store-seed-title">
+      <section ref={seedBanner} data-scroll-reveal={seedReveal} className={styles.seedBanner} id="explore-the-wild" aria-labelledby="store-seed-title">
         <div>
-          <h2 id="store-seed-title">Something to grow.</h2>
-          <p>Every fulfilled order comes with a seed pack to plant at home.</p>
-          <p>1,000+ seed packs delivered</p>
-          <Link href="/store/about" className={styles.primary}>Our seed-pack promise <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <h2 id="store-seed-title">Our conservation promise</h2>
+          <dl className={styles.conservationFacts}>
+            <div><dt>20%</dt><dd>of profits go to wildlife conservation.</dd></div>
+          </dl>
         </div>
-        <img src="/entry/shop-workbench-v2.webp" alt="" loading="lazy" />
-      </aside>
+        <figure className={styles.seedStory}>
+          <picture className={styles.seedPicture}>
+            <source media="(max-width: 760px)" srcSet="/forest/conservation-wildlife-720.webp" />
+            <img
+              className={styles.seedArtwork}
+              src="/forest/conservation-wildlife.webp"
+              alt="Earth rising above a forest with a tiger, elephants, a spotted deer and a hornbill"
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            <p><strong>1 seed pack</strong> with every fulfilled order.</p>
+            <Link href="/store/about">Read our seed-pack promise <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </figcaption>
+        </figure>
+      </section>
 
-      <ProductReviewWheel />
+      <StoreTrailShirt productHref={trailTee ? `/products/${trailTee.slug}` : '/shop?category=tshirts'} />
+      <StoreTigerStory />
+      <StoreApparelCompare />
+      {featuredPolo && <StoreFeaturedProduct product={featuredPolo} />}
+
       <ScrollRevealSection className={`${styles.collection} ${styles.faqSection}`} aria-labelledby="store-faq-title">
         <header className={styles.faqIntro}>
-          <h2 id="store-faq-title">FAQs</h2>
+          <h2 id="store-faq-title">Shopping FAQs</h2>
           <Link href="/faq">View all FAQs <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </header>
         <div className={styles.faqList}>

@@ -52,6 +52,21 @@ async function seedProduct() {
 }
 
 describe('public catalog HTTP API', () => {
+  it('records a newsletter opt-in once without revealing whether the email already exists', async () => {
+    const subscribe = (email: string) => request(app).post('/api/v1/newsletter/subscribe').send({ email });
+    await subscribe('not an email').expect(400);
+    await Promise.all([
+      subscribe('  Store-Newsletter@Example.com  ').expect(204),
+      subscribe('store-newsletter@example.com').expect(204),
+    ]);
+    const subscriptions = mongoose.connection.collection<{ _id: string; subscribedAt: Date }>('newslettersubscriptions');
+    expect(await subscriptions.countDocuments()).toBe(1);
+    expect(await subscriptions.findOne({ _id: 'store-newsletter@example.com' })).toMatchObject({
+      subscribedAt: expect.any(Date),
+    });
+    await request(app).get('/api/v1/newsletter/subscribe').expect(404);
+  });
+
   it('boots the demo seed independently and preserves existing prices and stock on replay', async () => {
     const seed = () =>
       promisify(execFile)(process.execPath, ['--import', 'tsx', 'src/scripts/seed.ts'], {

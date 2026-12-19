@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { Shell } from '@/components/shell';
 import { StoreProvider } from '@/components/store-provider';
 import { loadCatalog } from '@/lib/catalog';
@@ -16,22 +17,18 @@ import '../reference.css';
 import '../store-theme.css';
 import '../store-light.css';
 
+export const metadata: Metadata = {
+  title: { default: 'Wildinn Store', template: '%s | Wildinn' },
+};
+
 export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<StorefrontLoading />}>
-      <StorefrontShell>{children}</StorefrontShell>
+      <StoreProvider catalog={loadCatalog()}>
+        <Shell whatsappNumber={process.env.WHATSAPP_ORDER_NUMBER} storeOnly={process.env.STORE_ONLY === 'true'}>
+          {children}
+        </Shell>
+      </StoreProvider>
     </Suspense>
-  );
-}
-
-async function StorefrontShell({ children }: { children: React.ReactNode }) {
-  const initial = await loadCatalog();
-
-  return (
-    <StoreProvider initial={initial}>
-      <Shell whatsappNumber={process.env.WHATSAPP_ORDER_NUMBER} storeOnly={process.env.STORE_ONLY === 'true'}>
-        {children}
-      </Shell>
-    </StoreProvider>
   );
 }

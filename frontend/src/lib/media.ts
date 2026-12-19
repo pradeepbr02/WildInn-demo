@@ -1,1 +1,1 @@
-export const mediaPath = (name: 'hero' | 'categories' | 'brand') => `/media/${name}`;
+export const brandImage = '/entry/landing-v1/brand-126.webp';
