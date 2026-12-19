@@ -1,8 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-import { ArrowUpRight, Headphones, PackageCheck, Pause, Play, Sprout, Truck } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUpRight, Headphones, PackageCheck, Sprout, Truck } from 'lucide-react';
 import styles from './store-marquee.module.css';
 
 const benefits = [
@@ -12,20 +9,9 @@ const benefits = [
   { icon: Headphones, title: 'Shopping help', detail: 'Shipping, sizing and more', href: '/faq' },
 ];
 
-function MotionControl({ label, paused, onToggle }: { label: string; paused: boolean; onToggle: () => void }) {
-  const Icon = paused ? Play : Pause;
-  return (
-    <button className={styles.control} type="button" aria-label={`${paused ? 'Play' : 'Pause'} ${label}`} onClick={onToggle}>
-      <Icon size={15} aria-hidden="true" />
-    </button>
-  );
-}
-
 export function StoreBenefitsMarquee() {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <aside className={`${styles.marquee} ${styles.benefits}`} data-paused={paused} aria-label="Why shop with Wildinn">
+    <aside className={`${styles.marquee} ${styles.benefits}`} aria-label="Why shop with Wildinn">
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[false, true].map(duplicate => (
@@ -43,16 +29,13 @@ export function StoreBenefitsMarquee() {
           ))}
         </div>
       </div>
-      <MotionControl label="shopping benefits" paused={paused} onToggle={() => setPaused(value => !value)} />
     </aside>
   );
 }
 
 export function StoreCauseMarquee() {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <div className={`${styles.marquee} ${styles.cause}`} data-paused={paused}>
+    <div className={`${styles.marquee} ${styles.cause}`}>
       <Link href="#explore-the-wild" className={styles.viewport} aria-label="Back the wild. Read our conservation promise.">
         <span className={styles.track} aria-hidden="true">
           {[0, 1].map(group => (
@@ -63,7 +46,6 @@ export function StoreCauseMarquee() {
           ))}
         </span>
       </Link>
-      <MotionControl label="conservation marquee" paused={paused} onToggle={() => setPaused(value => !value)} />
     </div>
   );
 }

@@ -17,8 +17,7 @@
   animation: store-marquee var(--duration) linear infinite;
 }
 
-.marquee:has(a:focus-visible) .track,
-.marquee[data-paused='true'] .track { animation-play-state: paused; }
+.marquee:has(a:focus-visible) .track { animation-play-state: paused; }
 
 @media (hover: hover) {
   .marquee:hover .track { animation-play-state: paused; }
@@ -26,36 +25,17 @@
 
 @keyframes store-marquee { to { transform: translateX(-50%); } }
 
-.control {
-  position: absolute;
-  z-index: 1;
-  inset-inline-end: 4px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: var(--marquee-surface);
-  color: inherit;
-}
-
-.marquee :is(a, button):focus-visible {
+.marquee a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
 
 .benefits {
   --duration: 32s;
-  --marquee-surface: #171b15;
-  padding-inline-end: 44px;
   border-bottom: 1px solid #e3b67235;
-  background: var(--marquee-surface);
+  background: #171b15;
   color: #f5eddd;
 }
-
-.benefits .control { top: 50%; transform: translateY(-50%); }
 
 .benefitGroup {
   display: flex;
@@ -85,19 +65,15 @@
 .detail::before { margin-inline-end: 9px; color: #c4aa80; content: '·'; }
 .benefitGroup a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
-.benefits[data-paused='true'] .viewport,
 .benefits:has(a:focus-visible) .viewport { overflow-x: auto; }
 
-.benefits[data-paused='true'] .track,
 .benefits:has(a:focus-visible) .track { animation: none; }
 
-.benefits[data-paused='true'] .benefitGroup[aria-hidden='true'],
 .benefits:has(a:focus-visible) .benefitGroup[aria-hidden='true'] { display: none; }
 
 .cause {
   --duration: 33s;
-  --marquee-surface: var(--store-surface, #f3eee5);
-  background: var(--marquee-surface);
+  background: var(--store-surface, #f3eee5);
   border-block: 1px solid var(--ri-line);
   color: var(--ri-ink, #241e16);
 }
@@ -105,12 +81,6 @@
 .cause .viewport {
   padding-block: clamp(19px, 3.5vw, 48px);
   color: inherit;
-}
-
-.cause .control {
-  inset-block-end: 5px;
-  inset-inline-end: 8px;
-  border-color: var(--ri-line);
 }
 
 .causeGroup {
@@ -132,8 +102,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marquee .track { animation: none; }
-  .control, .benefitGroup[aria-hidden='true'], .causeGroup + .causeGroup { display: none; }
-  .benefits { padding-inline-end: 0; }
+  .benefitGroup[aria-hidden='true'], .causeGroup + .causeGroup { display: none; }
   .benefits .viewport { overflow-x: auto; }
   .cause .track { width: auto; justify-content: center; }
   .causeGroup {
